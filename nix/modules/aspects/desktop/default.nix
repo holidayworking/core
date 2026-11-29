@@ -1,10 +1,7 @@
 {
   den.aspects.desktop = {
     darwin = {
-      managedPreferences = {
-        "com.tinyspeck.slackmacgap".AutoUpdate = false;
-        "notion.id".NotionNoAutoUpdates = true;
-      };
+      managedPreferences."com.tinyspeck.slackmacgap".AutoUpdate = false;
 
       programs.mas = {
         enable = true;
@@ -67,7 +64,6 @@
           }))
           local.multiviewer
           maccy
-          notion-app
           orbstack
           slack
           terminal-notifier
