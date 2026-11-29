@@ -15,6 +15,9 @@ in
 
       ec2.efi = true;
 
+      # nh needs dix on the target host to show the diff of `make nix/build TARGET_HOST=cancer`.
+      environment.systemPackages = [ pkgs.dix ];
+
       # Let `make nix/switch TARGET_HOST=cancer` copy unsigned, locally built paths. This grants
       # nothing new: wheel already gets root through passwordless sudo.
       nix.settings.trusted-users = [ "@wheel" ];
