@@ -45,7 +45,7 @@ catalog:
   typescript: 7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
-  zenn-cli: 0.5.15
+  zenn-cli: 0.5.16
 
 catalogMode: prefer
 minimumReleaseAgeExclude:
