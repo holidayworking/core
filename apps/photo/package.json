@@ -14,7 +14,7 @@
     "constructs": "catalog:",
     "date-fns": "catalog:",
     "exif-reader": "catalog:",
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "aws-cdk": "catalog:",
