@@ -190,14 +190,14 @@ catalogs:
       specifier: 2.37.0
       version: 2.37.0
     '@aws-sdk/client-cloudfront':
-      specifier: 3.1179.0
-      version: 3.1179.0
+      specifier: 3.1181.0
+      version: 3.1181.0
     '@aws-sdk/client-cloudfront-keyvaluestore':
-      specifier: 3.1179.0
-      version: 3.1179.0
+      specifier: 3.1181.0
+      version: 3.1181.0
     '@aws-sdk/client-s3':
-      specifier: 3.1179.0
-      version: 3.1179.0
+      specifier: 3.1181.0
+      version: 3.1181.0
     '@aws-sdk/signature-v4a':
       specifier: 3.1138.0
       version: 3.1138.0
@@ -370,7 +370,7 @@ importers:
         version: 2.37.0(@middy/core@7.9.2)
       '@aws-sdk/client-s3':
         specifier: 'catalog:'
-        version: 3.1179.0
+        version: 3.1181.0
       '@core/constants':
         specifier: workspace:*
         version: link:../../packages/constants
@@ -422,13 +422,13 @@ importers:
         version: 2.37.0(@middy/core@7.9.2)
       '@aws-sdk/client-cloudfront':
         specifier: 'catalog:'
-        version: 3.1179.0
+        version: 3.1181.0
       '@aws-sdk/client-cloudfront-keyvaluestore':
         specifier: 'catalog:'
-        version: 3.1179.0
+        version: 3.1181.0
       '@aws-sdk/client-s3':
         specifier: 'catalog:'
-        version: 3.1179.0
+        version: 3.1181.0
       '@aws-sdk/signature-v4a':
         specifier: 'catalog:'
         version: 3.1138.0
@@ -643,16 +643,16 @@ packages:
     resolution: {integrity: sha512-J2L1/AdkQOyAEt440r+U4vdh3UcyDk+ybwGd0hWLTNCbS+t2TykGcp3/tNK2H8zHjIzsrsF2B/5YiGCt5tl5yA==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-cloudfront-keyvaluestore@3.1179.0':
-    resolution: {integrity: sha512-QI6XbudZTcI8PNS+J+/j3pr4Bv5A08fvDFrAQgKF79+r6Cl1wLkiEcwc+/rzOuvFuTf7K0zUaK0s/IK+9/5A6g==}
+  '@aws-sdk/client-cloudfront-keyvaluestore@3.1181.0':
+    resolution: {integrity: sha512-aVMuN7yapEEEPEoWe12qZtX1uzMmWcNyA/EWfglfjJMAuIP4mZwsV5ds0pHLr6X9xGKOMzxrDByONVOBc3rtjg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-cloudfront@3.1179.0':
-    resolution: {integrity: sha512-gi6iLrEe5cD0KFfpHamcQZTfGZhR2XwVyBhqqpsinbgn4N0J574WFSfbnuq+StdIAsVBw6WeaO+UoRxBPB3JBg==}
+  '@aws-sdk/client-cloudfront@3.1181.0':
+    resolution: {integrity: sha512-Ie6/ezd/vzNCZvovL98poFDr9tEx2PGku2zUqFtnwVzAAEJ+2PLQRC4hYnzKZX4+tluqztHRCc87MIafNaHyPA==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-s3@3.1179.0':
-    resolution: {integrity: sha512-xuau+xfDwAuMntQh26IZSf+L2hcgYeuSMRKACCENR3GNGSx+/dyy7AA/7N3lxNgu646XroAXt5hxyPGqTrjelw==}
+  '@aws-sdk/client-s3@3.1181.0':
+    resolution: {integrity: sha512-otQi/BLgF+hG9wZk9A+Q7pjAs1Di8SiqL+Epnbg5vZa17iVLe4SafM/iabRXwQZPVxLQcNNkuW7KzvMPbJtzOQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/core@3.981.2':
@@ -5266,7 +5266,7 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.8.1
 
-  '@aws-sdk/client-cloudfront-keyvaluestore@3.1179.0':
+  '@aws-sdk/client-cloudfront-keyvaluestore@3.1181.0':
     dependencies:
       '@aws-sdk/core': 3.981.2
       '@aws-sdk/credential-provider-node': 3.972.99
@@ -5278,7 +5278,7 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.8.1
 
-  '@aws-sdk/client-cloudfront@3.1179.0':
+  '@aws-sdk/client-cloudfront@3.1181.0':
     dependencies:
       '@aws-sdk/core': 3.981.2
       '@aws-sdk/credential-provider-node': 3.972.99
@@ -5289,7 +5289,7 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.8.1
 
-  '@aws-sdk/client-s3@3.1179.0':
+  '@aws-sdk/client-s3@3.1181.0':
     dependencies:
       '@aws-sdk/checksums': 3.1002.7
       '@aws-sdk/core': 3.981.2
