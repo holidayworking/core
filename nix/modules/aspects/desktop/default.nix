@@ -66,6 +66,7 @@
             # be copied into ~/Applications/Home Manager Apps next to the app.
             postInstall = (old.postInstall or "") + "rm -rf $out/Applications/__MACOSX\n";
           }))
+          local.dropbox
           local.multiviewer
           local.tinycast
           orbstack
@@ -73,7 +74,8 @@
           terminal-notifier
           the-unarchiver
           utm
-        ];
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ maestral-gui ];
 
       programs = {
         google-chrome.enable = true;
@@ -87,14 +89,22 @@
         yt-dlp.enable = true;
       };
 
-      # Bring Ghostty to the front after focusing the agent's pane, so clicking a
-      # notification also works while another app is in front. The plugin runs
-      # this through a shell, so `;` chains the second command.
-      xdg.configFile."herdr/plugins/config/dot.terminal-notifier/config.env" =
-        lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
-          {
-            text = "CLICK_COMMAND='agent focus {pane}; /usr/bin/open -b com.mitchellh.ghostty'\n";
-          };
+      xdg = {
+        autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+          enable = true;
+
+          entries = [ "${pkgs.maestral-gui}/share/applications/maestral.desktop" ];
+        };
+
+        # Bring Ghostty to the front after focusing the agent's pane, so clicking a
+        # notification also works while another app is in front. The plugin runs
+        # this through a shell, so `;` chains the second command.
+        configFile."herdr/plugins/config/dot.terminal-notifier/config.env" =
+          lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
+            {
+              text = "CLICK_COMMAND='agent focus {pane}; /usr/bin/open -b com.mitchellh.ghostty'\n";
+            };
+      };
     };
   };
 }
