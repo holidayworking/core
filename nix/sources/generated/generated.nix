@@ -8,19 +8,19 @@
 {
   claude = {
     pname = "claude";
-    version = "https://downloads.claude.ai/releases/darwin/universal/7.37095.0/Claude-bc368c812ec26d3a5740519cc4d5cb69bbe43025.zip";
+    version = "https://downloads.claude.ai/releases/darwin/universal/18.35363.0/Claude-a0139420853e30026650186c4e4b89bcad9e6f90.zip";
     src = fetchurl {
-      url = "https://downloads.claude.ai/releases/darwin/universal/7.37095.0/Claude-bc368c812ec26d3a5740519cc4d5cb69bbe43025.zip";
-      sha256 = "sha256-gAgGVWys7Oa9rLufOu8YSantjW/C7g6y7YgaCY0JTqs=";
+      url = "https://downloads.claude.ai/releases/darwin/universal/18.35363.0/Claude-a0139420853e30026650186c4e4b89bcad9e6f90.zip";
+      sha256 = "sha256-guAPOrOz2idvTuC5NHsqYNa+j7jbzfLtJqbTp7gVHgg=";
     };
   };
   dropbox = {
     pname = "dropbox";
-    version = "280.4.5053";
+    version = "281.4.5455";
     src = fetchurl {
-      url = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20280.4.5053.arm64.dmg";
-      name = "Dropbox-280.4.5053.arm64.dmg";
-      sha256 = "sha256-+m6bGl8deBCHSdJkPoia2Y1nupDCQ+SLUW2EkbFORJc=";
+      url = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20281.4.5455.arm64.dmg";
+      name = "Dropbox-281.4.5455.arm64.dmg";
+      sha256 = "sha256-t+a78mV48M0WJzJS5t9UdGpFsoxR3z3FvKkJTVy291A=";
     };
   };
   duckstation-darwin = {
@@ -103,10 +103,10 @@
   };
   multiviewer = {
     pname = "multiviewer";
-    version = "https://releases.multiviewer.app/v/2.17.3/1/05fhngQIWldwYCuDLgxWrMZ6k1UoGcZx/MultiViewer-2.17.3-arm64.dmg";
+    version = "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg";
     src = fetchurl {
-      url = "https://releases.multiviewer.app/v/2.17.3/1/05fhngQIWldwYCuDLgxWrMZ6k1UoGcZx/MultiViewer-2.17.3-arm64.dmg";
-      sha256 = "sha256-DJxV6tIi9KJkBEhx3Cmz7u2ZjxD6caZvirfyZm4ff64=";
+      url = "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg";
+      sha256 = "sha256-11nHeTUQ3TK26T8lbhjjpkhGRymu/5/NawJkO/TkHzU=";
     };
   };
 }
