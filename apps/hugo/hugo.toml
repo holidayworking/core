@@ -38,7 +38,6 @@ name = "blog"
 pageRef = "blog"
 weight = 10
 
-
 [[menu.main]]
 name = "travel"
 pageRef = "travel"
