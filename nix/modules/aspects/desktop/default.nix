@@ -1,7 +1,11 @@
 {
   den.aspects.desktop = {
     darwin = {
-      managedPreferences."com.tinyspeck.slackmacgap".AutoUpdate = false;
+      # Updates come from Nix, so keep the apps' own updaters off.
+      managedPreferences = {
+        "com.abueammar.tinycast".automaticallyCheckForUpdates = false;
+        "com.tinyspeck.slackmacgap".AutoUpdate = false;
+      };
 
       programs.mas = {
         enable = true;
@@ -63,7 +67,7 @@
             postInstall = (old.postInstall or "") + "rm -rf $out/Applications/__MACOSX\n";
           }))
           local.multiviewer
-          maccy
+          local.tinycast
           orbstack
           slack
           terminal-notifier

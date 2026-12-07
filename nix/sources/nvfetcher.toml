@@ -57,3 +57,9 @@ fetch.url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v$
 src.webpage = "https://api.multiviewer.app/api/v1/releases/latest/"
 src.regex = '"url":\s*"(https://releases\.multiviewer\.app/v/[^"]+/MultiViewer-[\d.]+-arm64\.dmg)"'
 fetch.url = "$ver"
+
+[tinycast]
+src.github = "abue-ammar/tinycast"
+src.from_pattern = 'v(.+)'
+src.to_pattern = '\1'
+fetch.url = "https://github.com/abue-ammar/tinycast/releases/download/v$ver/Tinycast-$ver.zip"

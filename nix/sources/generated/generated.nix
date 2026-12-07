@@ -109,4 +109,12 @@
       sha256 = "sha256-11nHeTUQ3TK26T8lbhjjpkhGRymu/5/NawJkO/TkHzU=";
     };
   };
+  tinycast = {
+    pname = "tinycast";
+    version = "0.19.1";
+    src = fetchurl {
+      url = "https://github.com/abue-ammar/tinycast/releases/download/v0.19.1/Tinycast-0.19.1.zip";
+      sha256 = "sha256-hH7q9iI/oFViRpWsKl9dPUzZALejUXnSf7mXYHgn4Lc=";
+    };
+  };
 }
