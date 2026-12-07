@@ -176,5 +176,20 @@
             "url": "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg"
         },
         "version": "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg"
+    },
+    "tinycast": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "tinycast",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-hH7q9iI/oFViRpWsKl9dPUzZALejUXnSf7mXYHgn4Lc=",
+            "type": "url",
+            "url": "https://github.com/abue-ammar/tinycast/releases/download/v0.19.1/Tinycast-0.19.1.zip"
+        },
+        "version": "0.19.1"
     }
 }
