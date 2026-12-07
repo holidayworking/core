@@ -68,7 +68,6 @@
           }))
           local.multiviewer
           local.tinycast
-          maccy
           orbstack
           slack
           terminal-notifier
