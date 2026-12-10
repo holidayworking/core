@@ -8,35 +8,35 @@
 {
   claude = {
     pname = "claude";
-    version = "https://downloads.claude.ai/releases/darwin/universal/18.35363.0/Claude-a0139420853e30026650186c4e4b89bcad9e6f90.zip";
+    version = "https://downloads.claude.ai/releases/darwin/universal/18.57950.2/Claude-a2c398029e0bbd446dd069781ec3fae5d4c37b59.zip";
     src = fetchurl {
-      url = "https://downloads.claude.ai/releases/darwin/universal/18.35363.0/Claude-a0139420853e30026650186c4e4b89bcad9e6f90.zip";
-      sha256 = "sha256-guAPOrOz2idvTuC5NHsqYNa+j7jbzfLtJqbTp7gVHgg=";
+      url = "https://downloads.claude.ai/releases/darwin/universal/18.57950.2/Claude-a2c398029e0bbd446dd069781ec3fae5d4c37b59.zip";
+      sha256 = "sha256-EkpZJSOPAH4TDu5+ls8s4sxW7t+LfPl0LtIDQ2V4TYA=";
     };
   };
   dropbox = {
     pname = "dropbox";
-    version = "281.4.5455";
+    version = "282.4.9012";
     src = fetchurl {
-      url = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20281.4.5455.arm64.dmg";
-      name = "Dropbox-281.4.5455.arm64.dmg";
-      sha256 = "sha256-t+a78mV48M0WJzJS5t9UdGpFsoxR3z3FvKkJTVy291A=";
+      url = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20282.4.9012.arm64.dmg";
+      name = "Dropbox-282.4.9012.arm64.dmg";
+      sha256 = "sha256-dFHIsP2scox8akOZADq9wGHFVg3Q2dKhJ8oQL9RWMdA=";
     };
   };
   duckstation-darwin = {
     pname = "duckstation-darwin";
-    version = "0.1-12777";
+    version = "0.1-12870";
     src = fetchurl {
-      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-12777/duckstation-mac-release.zip";
-      sha256 = "sha256-hBiBJC6s945NFouyrkbr0Y65P80GdLluvek1ufWwD8Q=";
+      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-12870/duckstation-mac-release.zip";
+      sha256 = "sha256-+OqxaC/sxdwLwCQPlVeZ77lHHUU3s6eKCOsErS/nXIQ=";
     };
   };
   duckstation-linux = {
     pname = "duckstation-linux";
-    version = "2c79bd36a705b3b08ac7761257bbcff71bfc27ec";
+    version = "77844bb790bc88152c6d59dc8bb82c31042f3f73";
     src = fetchurl {
       url = "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-arm64.AppImage";
-      sha256 = "sha256-PNnoRlppeemO6mn1xRLUdkufH52MxYQiZl7t5LCj4EU=";
+      sha256 = "sha256-YNcxwuYFDK6IIBB1k7bMOrnQ8hY7GDYIYGsS9zC9y9s=";
     };
   };
   firple = {
@@ -49,16 +49,16 @@
   };
   herdr-gitview = {
     pname = "herdr-gitview";
-    version = "v0.6.0";
+    version = "v0.7.0";
     src = fetchFromGitHub {
       owner = "ChmaraX";
       repo = "herdr-gitview";
-      rev = "v0.6.0";
+      rev = "v0.7.0";
       fetchSubmodules = false;
-      sha256 = "sha256-TMNepzANCA0YWphvN0hFt+f/bOgdjqYppBzUF/aq+x4=";
+      sha256 = "sha256-px5VLqi8Yd+RsW4sd2LxiDcgSWq2TULEEFmqj8lO76o=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-TMNepzANCA0YWphvN0hFt+f_bOgdjqYppBzUF_aq+x4=/Cargo.lock";
+      lockFile = ./. + "/sha256-px5VLqi8Yd+RsW4sd2LxiDcgSWq2TULEEFmqj8lO76o=/Cargo.lock";
       outputHashes = {
         
       };
@@ -66,16 +66,16 @@
   };
   herdr-nvim = {
     pname = "herdr-nvim";
-    version = "v1.3.1";
+    version = "v1.4.0";
     src = fetchFromGitHub {
       owner = "ChmaraX";
       repo = "herdr-nvim";
-      rev = "v1.3.1";
+      rev = "v1.4.0";
       fetchSubmodules = false;
-      sha256 = "sha256-/026mNSbhZIAMJeNdSsbi9vhUuQEfdjqI99QzKAHW6w=";
+      sha256 = "sha256-4eRxcgtLqN2F6e0E0USrKikc8wE2BjLNJl2hK/t8wUU=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-_026mNSbhZIAMJeNdSsbi9vhUuQEfdjqI99QzKAHW6w=/Cargo.lock";
+      lockFile = ./. + "/sha256-4eRxcgtLqN2F6e0E0USrKikc8wE2BjLNJl2hK_t8wUU=/Cargo.lock";
       outputHashes = {
         
       };

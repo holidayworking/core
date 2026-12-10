@@ -35,10 +35,9 @@ rustPlatform.buildRustPackage {
   # Tests run git on fixture repositories.
   nativeCheckInputs = [ git ];
 
-  # The herdr plugin layout `herdr plugin link` expects: herdr-plugin.toml and
-  # herdr/run.sh, which runs bin/herdr-gitview.
+  # The herdr plugin layout `herdr plugin link` expects: herdr-plugin.toml, whose
+  # panes and actions run bin/herdr-gitview directly.
   postInstall = ''
     install -Dm444 -t $out herdr-plugin.toml
-    install -Dm555 -t $out/herdr herdr/run.sh
   '';
 }

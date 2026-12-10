@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-guAPOrOz2idvTuC5NHsqYNa+j7jbzfLtJqbTp7gVHgg=",
+            "sha256": "sha256-EkpZJSOPAH4TDu5+ls8s4sxW7t+LfPl0LtIDQ2V4TYA=",
             "type": "url",
-            "url": "https://downloads.claude.ai/releases/darwin/universal/18.35363.0/Claude-a0139420853e30026650186c4e4b89bcad9e6f90.zip"
+            "url": "https://downloads.claude.ai/releases/darwin/universal/18.57950.2/Claude-a2c398029e0bbd446dd069781ec3fae5d4c37b59.zip"
         },
-        "version": "https://downloads.claude.ai/releases/darwin/universal/18.35363.0/Claude-a0139420853e30026650186c4e4b89bcad9e6f90.zip"
+        "version": "https://downloads.claude.ai/releases/darwin/universal/18.57950.2/Claude-a2c398029e0bbd446dd069781ec3fae5d4c37b59.zip"
     },
     "dropbox": {
         "cargoLock": null,
@@ -22,12 +22,12 @@
         "passthru": null,
         "pinned": false,
         "src": {
-            "name": "Dropbox-281.4.5455.arm64.dmg",
-            "sha256": "sha256-t+a78mV48M0WJzJS5t9UdGpFsoxR3z3FvKkJTVy291A=",
+            "name": "Dropbox-282.4.9012.arm64.dmg",
+            "sha256": "sha256-dFHIsP2scox8akOZADq9wGHFVg3Q2dKhJ8oQL9RWMdA=",
             "type": "url",
-            "url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20281.4.5455.arm64.dmg"
+            "url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20282.4.9012.arm64.dmg"
         },
-        "version": "281.4.5455"
+        "version": "282.4.9012"
     },
     "duckstation-darwin": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-hBiBJC6s945NFouyrkbr0Y65P80GdLluvek1ufWwD8Q=",
+            "sha256": "sha256-+OqxaC/sxdwLwCQPlVeZ77lHHUU3s6eKCOsErS/nXIQ=",
             "type": "url",
-            "url": "https://github.com/stenzek/duckstation/releases/download/v0.1-12777/duckstation-mac-release.zip"
+            "url": "https://github.com/stenzek/duckstation/releases/download/v0.1-12870/duckstation-mac-release.zip"
         },
-        "version": "0.1-12777"
+        "version": "0.1-12870"
     },
     "duckstation-linux": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-PNnoRlppeemO6mn1xRLUdkufH52MxYQiZl7t5LCj4EU=",
+            "sha256": "sha256-YNcxwuYFDK6IIBB1k7bMOrnQ8hY7GDYIYGsS9zC9y9s=",
             "type": "url",
             "url": "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-arm64.AppImage"
         },
-        "version": "2c79bd36a705b3b08ac7761257bbcff71bfc27ec"
+        "version": "77844bb790bc88152c6d59dc8bb82c31042f3f73"
     },
     "firple": {
         "cargoLock": null,
@@ -77,7 +77,7 @@
     "herdr-gitview": {
         "cargoLock": {
             "Cargo.lock": [
-                "sha256-TMNepzANCA0YWphvN0hFt+f_bOgdjqYppBzUF_aq+x4=/Cargo.lock",
+                "sha256-px5VLqi8Yd+RsW4sd2LxiDcgSWq2TULEEFmqj8lO76o=/Cargo.lock",
                 {}
             ]
         },
@@ -93,17 +93,17 @@
             "name": null,
             "owner": "ChmaraX",
             "repo": "herdr-gitview",
-            "rev": "v0.6.0",
-            "sha256": "sha256-TMNepzANCA0YWphvN0hFt+f/bOgdjqYppBzUF/aq+x4=",
+            "rev": "v0.7.0",
+            "sha256": "sha256-px5VLqi8Yd+RsW4sd2LxiDcgSWq2TULEEFmqj8lO76o=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.6.0"
+        "version": "v0.7.0"
     },
     "herdr-nvim": {
         "cargoLock": {
             "Cargo.lock": [
-                "sha256-_026mNSbhZIAMJeNdSsbi9vhUuQEfdjqI99QzKAHW6w=/Cargo.lock",
+                "sha256-4eRxcgtLqN2F6e0E0USrKikc8wE2BjLNJl2hK_t8wUU=/Cargo.lock",
                 {}
             ]
         },
@@ -119,12 +119,12 @@
             "name": null,
             "owner": "ChmaraX",
             "repo": "herdr-nvim",
-            "rev": "v1.3.1",
-            "sha256": "sha256-/026mNSbhZIAMJeNdSsbi9vhUuQEfdjqI99QzKAHW6w=",
+            "rev": "v1.4.0",
+            "sha256": "sha256-4eRxcgtLqN2F6e0E0USrKikc8wE2BjLNJl2hK/t8wUU=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v1.3.1"
+        "version": "v1.4.0"
     },
     "herdr-terminal-notifier": {
         "cargoLock": null,
