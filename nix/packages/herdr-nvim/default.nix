@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage {
 
   # These need the plugin's own git checkout or a readable process table.
   checkFlags = [
+    # cspell:disable-next-line
+    "--skip=agentfiles::claude::tests::finds_the_log_by_this_processs_record_and_none_without_a_log"
     "--skip=daemon::registry::tests::gc_removes_orphan_entries_and_keeps_known_tabs"
     "--skip=daemon::tests::a_missing_nvim_names_the_nvim_bin_setting"
     "--skip=picker::tests::fff_end_to_end_over_this_repo"
