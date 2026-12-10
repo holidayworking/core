@@ -2,10 +2,12 @@
   git,
   lib,
   libgit2,
+  noto-fonts-cjk-sans,
   pkg-config,
   ps,
   rustPlatform,
   sources,
+  stdenv,
   zlib,
   ...
 }:
@@ -64,5 +66,13 @@ rustPlatform.buildRustPackage {
   postInstall = ''
     install -Dm444 -t $out herdr-plugin.toml
     cp -r doc lua plugin $out/
+  '';
+
+  # Off macOS, merman-export ignores fontconfig and scans only the FHS font
+  # directories, which NixOS lacks, so mermaid previews find no fonts at all.
+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace src/app/mermaid.rs \
+      --replace-fail '.with_system_fonts(true)' \
+        '.with_system_fonts(true).with_font_dir("${noto-fonts-cjk-sans}/share/fonts")'
   '';
 }
