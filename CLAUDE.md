@@ -58,6 +58,7 @@ The configuration uses [den](https://den.denful.dev) on flake-parts. `flake.nix`
   - Aspect keys: `includes`, `os`, `nixos`, `darwin`, `homeManager`.
   - Class modules: `imports` first, then options alphabetically.
   - Option attributes: `enable`, then the option's basic settings (`package`, `shell`, `defaultKeymap`), then the rest alphabetically.
+  - Dotted keys: use `a.b = ...` only when `a` has a single child; when two or more siblings share the prefix, nest them in one `a = { ... };` attribute set.
   - `flake-file.inputs` entries: `url`, then `inputs.*.follows`.
   - Lists: alphabetically, unless the order is meaningful (e.g. command arguments such as an MCP server's `args`).
   - Blank lines: separate every entry at the top level of a file, in an aspect and at the top level of a class module. Inside an option, keep consecutive scalar values together, and separate a list or attribute set (even on one line, such as `[ ... ]` or `{ }`) or a multi-line string from its siblings with blank lines.
