@@ -36,7 +36,7 @@ Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.de
 This monorepo mixes two toolchains:
 
 - JS/TS workspaces managed by Vite+ (`vp`): `apps/hugo` (Hugo static site), `apps/photo`, `apps/radicast`, `apps/zenn` (a Zenn articles/books repo), `infrastructures/aws` (`@infrastructures/aws`, shared AWS CDK), `packages/constants` (`@core/constants`), `packages/utils` (`@core/utils`). `apps/photo` and `apps/radicast` also have their own `cdk.json`/`bin/` — they're separate CDK apps, not just libraries.
-- Nix system configuration under `nix/`: `nix/modules` (den modules, all auto-imported by import-tree; hosts are `aries`/`taurus` macOS, `gemini` an `aarch64-linux` NixOS laptop with GNOME, `cancer` an `aarch64-linux` NixOS server), `nix/packages`, `nix/patches`, `nix/sources`, `nix/secrets` (SOPS-encrypted; requires the age key from `~/.config/sops/age/keys.txt`, see README).
+- Nix system configuration under `nix/`: `nix/modules` (den modules, all auto-imported by import-tree; hosts are `aries`/`taurus` macOS, `gemini` an `aarch64-linux` NixOS laptop with the Noctalia shell on the umbriel compositor, `cancer` an `aarch64-linux` NixOS server), `nix/packages`, `nix/patches`, `nix/sources`, `nix/secrets` (SOPS-encrypted; requires the age key from `~/.config/sops/age/keys.txt`, see README).
 
 ## Nix Modules
 
