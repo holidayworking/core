@@ -48,6 +48,27 @@
         enable = true;
         wifi.backend = "iwd";
       };
+
+      security.sudo-rs.wheelNeedsPassword = false;
+
+      services.openssh.enable = true;
     };
+
+    homeManager =
+      { lib, config, ... }:
+      {
+        programs = {
+          # Sized for the 1.6 scale below.
+          ghostty.settings.font-size = lib.mkForce "12";
+
+          umbriel.settings.output.eDP-1 = {
+            # 1600x1000 logical on the 2560x1600 panel: a multiple of the 1/120 step
+            # that fractional-scale clients receive, and it divides both sides evenly.
+            scale = 1.6;
+            workspace_axis = "horizontal";
+            workspaces = lib.catAttrs "name" config.programs.umbriel.settings.workspace;
+          };
+        };
+      };
   };
 }
