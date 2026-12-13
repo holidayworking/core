@@ -39,6 +39,7 @@
               "commit-commands@claude-plugins-official" = true;
               "crit@crit" = true;
               "deploy-on-aws@agent-plugins-for-aws" = true;
+              "ponytail@ponytail" = true;
             };
 
             env = {
@@ -56,6 +57,11 @@
 
               crit.source = {
                 repo = "tomasz-tomczyk/crit";
+                source = "github";
+              };
+
+              ponytail.source = {
+                repo = "DietrichGebert/ponytail";
                 source = "github";
               };
             };
