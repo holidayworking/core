@@ -1,15 +1,22 @@
 { den, inputs, ... }:
-{
-  flake-file.inputs.apple-silicon = {
-    url = "github:nix-community/nixos-apple-silicon";
-
-    inputs = {
-      flake-compat.follows = "";
-      nixpkgs.follows = "nixpkgs";
-    };
+let
+  # llm-agents' shared-nixpkgs overlay needs a newer nixpkgs than Aurora pins, so
+  # take its own builds instead.
+  llmAgents = _final: prev: {
+    llm-agents = inputs.llm-agents-nix.packages.${prev.stdenv.hostPlatform.system};
   };
+in
+{
+  # The installed commit. channel-testing (7c56fed) is behind it and fails to build Stage 2
+  # (aurora-silicon/nixos-aurora#424); follow channel-testing again once it passes this.
+  flake-file.inputs.aurora.url = "github:aurora-silicon/nixos-aurora/29260732233e99bac1af5b49495b5e1391c05371";
 
-  den.hosts.aarch64-linux.gemini.users.hidekazu = { };
+  den.hosts.aarch64-linux.gemini = {
+    # Aurora's pinned nixpkgs, so its binary cache serves the kernel, mesa and the rest.
+    instantiate = inputs.aurora.inputs.nixpkgs.lib.nixosSystem;
+
+    users.hidekazu = { };
+  };
 
   den.aspects.gemini = {
     includes = with den.aspects; [
@@ -17,46 +24,40 @@
       desktop
     ];
 
-    nixos = { modulesPath, ... }: {
-      imports = [
-        (modulesPath + "/installer/scan/not-detected.nix")
-        inputs.apple-silicon.nixosModules.apple-silicon-support
-      ];
+    nixos =
+      { lib, ... }:
+      {
+        imports = [
+          inputs.aurora.inputs.apple-silicon.nixosModules.default
+          inputs.aurora.nixosModules.default
+          inputs.aurora.nixosModules.image
+          inputs.aurora.nixosModules.installed
+        ];
 
-      boot.loader.systemd-boot.enable = true;
-
-      fileSystems = {
-        "/" = {
-          device = "/dev/disk/by-label/nixos";
-          fsType = "ext4";
+        aurora = {
+          desktop = "minimal";
+          openssh.startAtBoot = true;
         };
 
-        "/boot" = {
-          device = "/dev/disk/by-label/EFI\\x20-\\x20NIXOS";
-          fsType = "vfat";
+        nixpkgs.overlays = [
+          inputs.aurora.inputs.apple-silicon.overlays.default
+          inputs.aurora.overlays.default
+        ];
 
-          options = [
-            "dmask=0022"
-            "fmask=0022"
-          ];
+        services.openssh = {
+          enable = true;
+          openFirewall = true;
         };
+
+        # Installed by Aurora at 26.05; overrides the 25.05 in den.default.
+        system.stateVersion = lib.mkForce "26.05";
       };
-
-      hardware.asahi.enable = true;
-
-      networking.networkmanager = {
-        enable = true;
-        wifi.backend = "iwd";
-      };
-
-      security.sudo-rs.wheelNeedsPassword = false;
-
-      services.openssh.enable = true;
-    };
 
     homeManager =
       { lib, config, ... }:
       {
+        nixpkgs.overlays = lib.mkAfter [ llmAgents ];
+
         programs = {
           # Sized for the 1.6 scale below.
           ghostty.settings.font-size = lib.mkForce "12";

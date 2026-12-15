@@ -56,7 +56,10 @@
                       ];
                     };
 
-                    shell.setup_wizard_enabled = false;
+                    shell = {
+                      polkit_agent = true;
+                      setup_wizard_enabled = false;
+                    };
 
                     widget = {
                       battery.show_label = false;

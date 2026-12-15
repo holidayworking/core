@@ -34,9 +34,8 @@ chmod 600 ~/.config/sops/age/keys.txt
 
 #### Step 3: Run the setup
 
-Pass the machine's host name from the [Hosts](#hosts) table via `HOST`. The
-host name is not configured yet at this point, so it cannot be detected
-automatically.
+Pass the host name from the [Hosts](#hosts) table via `HOST`; it is not
+configured yet, so it cannot be detected.
 
 ```shell
 make darwin/setup HOST=aries
@@ -46,165 +45,75 @@ make darwin/setup HOST=aries
 
 #### MacBook Air
 
-##### Step 1: Write the installer ISO to a USB drive
+##### Step 1: Install Aurora NixOS
 
-Download the installer ISO from the
-[nixos-apple-silicon releases](https://github.com/nix-community/nixos-apple-silicon/releases)
-page and write it to a USB drive from a macOS host.
+On the MacBook Air itself, booted into macOS, download `Aurora-Installer-*.dmg`
+from the
+[aurora-installer releases](https://github.com/aurora-silicon/aurora-installer/releases)
+page and run the app. Choose Aurora NixOS with the minimal profile; the `gemini`
+configuration provides the desktop. Follow the app's instructions to finish the
+setup in Recovery.
 
-Check the disk identifier of the USB drive with `diskutil list external` and
-replace `disk5` below accordingly; writing to the wrong disk destroys its data.
-Writing to the raw device (`/dev/rdiskN`) is much faster than `/dev/diskN`.
-Replace the ISO file name with the one you downloaded.
+##### Step 2: Create the user and enable SSH
 
-```shell
-diskutil list external
-diskutil unmountDisk /dev/disk5
-sudo /bin/dd if=~/Downloads/nixos-26.11.20260723.e2587ca-aarch64-linux.iso of=/dev/rdisk5 bs=4m status=progress
-sync && diskutil eject /dev/disk5
-```
+On first boot, create the `hidekazu` user and set the host name to `gemini` in
+the setup wizard. Wi-Fi uses the networks saved in macOS.
 
-##### Step 2: Install the UEFI environment
-
-On the MacBook Air itself, still booted into macOS, run the Asahi Linux
-installer. It shrinks the macOS partition and installs the UEFI boot
-environment (m1n1 and U-Boot) that boots the NixOS installer from the USB drive.
-When asked which OS to install, choose
-`UEFI environment only (m1n1 + U-Boot + ESP)`, then follow the instructions it
-prints to finish the setup.
+Aurora neither starts OpenSSH nor opens port 22, so do both until the next
+reboot.
 
 ```shell
-curl https://alx.sh | sh
+sudo systemctl start sshd
+sudo nixos-firewall-tool open tcp 22
 ```
 
-##### Step 3: Boot the installer and enable SSH
+##### Step 3: Copy the SOPS age key
 
-Shut down the MacBook Air, plug in the USB drive, and power it on. U-Boot boots
-the installer from the USB drive. If it boots the internal disk instead, press a
-key to stop autoboot, run `eficonfig`, move `usb 0` to the top of the boot
-order, save, and run `boot`.
-
-On the installer's console, prepare to log in as root over SSH. The SSH server
-is already running, but root has an empty password and cannot log in until one
-is set.
+`sops-nix` needs it to switch to the `gemini` configuration. Look up the IP
+address on the MacBook Air.
 
 ```shell
-sudo -i
-nmcli device wifi connect "<SSID>" --ask
-ip -4 addr show wlan0
-passwd
+ip -4 -brief address show wld0
 ```
 
-Steps 4 and 5 run over SSH as root from another host on the same network. The
-minimal system installed in Step 5 does not enable SSH, so Step 6 runs on the
-console.
+Copy the key from a macOS host set up as above.
 
 ```shell
-ssh root@<IP_ADDRESS>
+GEMINI=<IP_ADDRESS>
+ssh "$GEMINI" "mkdir -p ~/.config/sops/age"
+scp ~/.config/sops/age/keys.txt "$GEMINI:~/.config/sops/age/keys.txt"
+ssh "$GEMINI" "chmod 600 ~/.config/sops/age/keys.txt"
 ```
 
-##### Step 4: Create the root partition
-
-Create a partition in the free space, check its number (type code `8300`,
-usually second to last), and format it. Never touch the first
-(`iBootSystemContainer`) or last (`RecoveryOSContainer`) partition, and do not
-use an automated partitioner; damaging them can make the Mac unbootable.
+##### Step 4: Switch to the `gemini` configuration
 
 ```shell
-sgdisk /dev/nvme0n1 -n 0:0 -s
-sgdisk /dev/nvme0n1 -p
-mkfs.ext4 -L nixos /dev/nvme0n1p<N>
+ssh "$GEMINI"
 ```
 
-##### Step 5: Install a minimal system
-
-Install a minimal system first. The `gemini` configuration uses a different
-nixpkgs from the installer, so `nixos-install` would build the kernel in the
-installer environment, which is generally not possible due to its memory
-limitations. The minimal system uses the installer's nixpkgs, so its kernel is
-copied from the installer instead.
+On the MacBook Air:
 
 ```shell
-mount /dev/disk/by-label/nixos /mnt
-mkdir -p /mnt/boot
-mount /dev/disk/by-partuuid/$(cat /proc/device-tree/chosen/asahi,efi-system-partition) /mnt/boot
-nixos-generate-config --root /mnt
-cp -r /etc/nixos/apple-silicon-support /mnt/etc/nixos/
-chmod -R +w /mnt/etc/nixos/
-nano /mnt/etc/nixos/configuration.nix
+mkdir -p ~/src/github.com/holidayworking
+cd ~/src/github.com/holidayworking
+git clone https://github.com/holidayworking/core.git
+cd core
+sudo nixos-rebuild switch --flake .#gemini
+sudo reboot
 ```
 
-Add the following to `configuration.nix`.
+##### Step 5: Enroll a fingerprint for Touch ID
 
-```nix
-imports = [
-  ./hardware-configuration.nix
-  ./apple-silicon-support
-];
-
-hardware.asahi.enable = true;
-
-boot.loader.systemd-boot.enable = true;
-
-networking.networkmanager.enable = true;
-networking.networkmanager.wifi.backend = "iwd";
-
-nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-users.groups.hidekazu.gid = 1000;
-users.users.hidekazu = {
-  isNormalUser = true;
-  uid = 1000;
-  group = "hidekazu";
-  extraGroups = [ "wheel" "networkmanager" ];
-  initialPassword = "hidekazu";
-};
-```
-
-Install the system and set the root password when prompted. Keep the root
-password for console access in an emergency.
+Fingerprints enrolled in macOS are not shared. Run this in the desktop session
+and enter the password in Noctalia's prompt. Rest the finger on the power
+button without pressing it, since a press suspends the Mac.
 
 ```shell
-systemctl restart systemd-timesyncd
-nixos-install
+fprintd-enroll
 ```
 
-Before rebooting, place the SOPS age key in the installed system's home
-directory; otherwise `sops-nix` fails when switching to the `gemini`
-configuration and the switch fails with it.
-
-```shell
-mkdir -p /mnt/home/hidekazu/.config/sops/age
-```
-
-From another terminal on the host you are connecting from, copy the age key.
-
-```shell
-scp ~/.config/sops/age/keys.txt root@<IP_ADDRESS>:/mnt/home/hidekazu/.config/sops/age/keys.txt
-```
-
-Back in the SSH session, fix the permissions and reboot. The installer has no
-`hidekazu` user, so set the owner by the fixed uid/gid.
-
-```shell
-chmod 600 /mnt/home/hidekazu/.config/sops/age/keys.txt
-chown -R 1000:1000 /mnt/home/hidekazu
-reboot
-```
-
-##### Step 6: Switch to the `gemini` configuration
-
-After rebooting, log in as `hidekazu` on the console.
-
-```shell
-passwd
-nmcli device wifi connect "<SSID>" --ask
-```
-
-```shell
-sudo nixos-rebuild switch --flake github:holidayworking/core#gemini
-reboot
-```
+The first `sudo` after each boot asks for the password; Touch ID works after
+that.
 
 #### Amazon EC2
 

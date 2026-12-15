@@ -156,6 +156,7 @@
     "flushall",
     "fmask",
     "fontconfig",
+    "fprintd",
     "freecom",
     "fsdev",
     "futex",
