@@ -31,6 +31,9 @@
           "Ethernet"
           "Wi-Fi"
         ];
+
+        # Tailscale 1.106+ no longer answers single-label names, and macOS ignores tailscaled's own search domain
+        search = [ "tail13adf.ts.net" ];
       };
 
       services.tailscale.overrideLocalDns = true;

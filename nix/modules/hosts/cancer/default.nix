@@ -13,6 +13,13 @@ in
 
       amazonImage.format = "raw";
 
+      # The instance boots with systemd-boot; keep it rather than switching to upstream's GRUB.
+      boot.loader.systemd-boot = {
+        enable = true;
+        # Each kernel takes ~95 MiB on the 512 MiB ESP.
+        configurationLimit = 3;
+      };
+
       ec2.efi = true;
 
       # nh needs dix on the target host to show the diff of `make nix/build TARGET_HOST=cancer`.
