@@ -51,6 +51,7 @@ jobs:
           filters: |
             radicast:
               - "apps/radicast/**"
+              - "packages/**"
               - .github/workflows/test.yaml
               - .github/workflows/workflow-call-test.yaml
               - package.json
@@ -59,6 +60,7 @@ jobs:
               - tsconfig.json
             photo:
               - "apps/photo/**"
+              - "packages/**"
               - .github/workflows/test.yaml
               - .github/workflows/workflow-call-test.yaml
               - package.json
@@ -67,6 +69,7 @@ jobs:
               - tsconfig.json
             aws-infrastructure:
               - "infrastructures/aws/**"
+              - "packages/**"
               - .github/workflows/test.yaml
               - .github/workflows/workflow-call-test.yaml
               - package.json

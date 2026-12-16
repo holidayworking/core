@@ -37,6 +37,7 @@ jobs:
               - .github/workflows/deploy.yaml
             radicast:
               - "apps/radicast/**"
+              - "packages/**"
               - .github/workflows/deploy.yaml
               - package.json
               - pnpm-lock.yaml
@@ -44,6 +45,7 @@ jobs:
               - tsconfig.json
             photo:
               - "apps/photo/**"
+              - "packages/**"
               - .github/workflows/deploy.yaml
               - package.json
               - pnpm-lock.yaml
@@ -54,6 +56,7 @@ jobs:
               - .github/workflows/deploy.yaml
             aws-infrastructure:
               - "infrastructures/aws/**"
+              - "packages/**"
               - .github/workflows/deploy.yaml
               - package.json
               - pnpm-lock.yaml
