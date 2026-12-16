@@ -20,9 +20,7 @@ let
   };
 in
 {
-  # The installed commit. channel-testing (7c56fed) is behind it and fails to build Stage 2
-  # (aurora-silicon/nixos-aurora#424); follow channel-testing again once it passes this.
-  flake-file.inputs.aurora.url = "github:aurora-silicon/nixos-aurora/29260732233e99bac1af5b49495b5e1391c05371";
+  flake-file.inputs.aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
 
   den.hosts.aarch64-linux.gemini = {
     # Aurora's pinned nixpkgs, so its binary cache serves the kernel, mesa and the rest.

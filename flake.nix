@@ -13,7 +13,7 @@
       url = "github:NixOS/amis";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    aurora.url = "github:aurora-silicon/nixos-aurora/29260732233e99bac1af5b49495b5e1391c05371";
+    aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     crit = {
       url = "github:tomasz-tomczyk/crit";
       inputs.nixpkgs.follows = "nixpkgs";
