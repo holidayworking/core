@@ -81,7 +81,7 @@
                     };
 
                     keybinds = {
-                      "Ctrl+1" = "workspace-switch --name 1";
+                      "Ctrl+1" = "workspace-switch 1";
                       "Mod+Ctrl+F" = "window-toggle-fullscreen";
                       "Mod+Ctrl+Q" = "spawn noctalia msg session lock";
                       "Mod+Q" = "window-close";
