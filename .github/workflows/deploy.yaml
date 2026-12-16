@@ -107,7 +107,7 @@ jobs:
       - run: vp install
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
-          role-to-assume: arn:aws:iam::445411728232:role/github-actions
+          role-to-assume: arn:aws:iam::445411728232:role/github-actions-deploy
           aws-region: ap-northeast-1
       - run: vp exec --filter radicast cdk deploy --all --require-approval never
     timeout-minutes: 10
@@ -131,7 +131,7 @@ jobs:
       - run: vp install
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
-          role-to-assume: arn:aws:iam::445411728232:role/github-actions
+          role-to-assume: arn:aws:iam::445411728232:role/github-actions-deploy
           aws-region: ap-northeast-1
       - run: vp exec --filter photo cdk deploy --all --require-approval never
     timeout-minutes: 10
@@ -173,7 +173,7 @@ jobs:
       - run: vp install
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
-          role-to-assume: arn:aws:iam::445411728232:role/github-actions
+          role-to-assume: arn:aws:iam::445411728232:role/github-actions-deploy
           aws-region: ap-northeast-1
       - run: vp exec --filter @infrastructures/aws cdk deploy --all --require-approval never
     timeout-minutes: 10
