@@ -47,21 +47,13 @@ in
           inputs.aurora.nixosModules.installed
         ];
 
-        aurora = {
-          desktop = "minimal";
-          openssh.startAtBoot = true;
-        };
+        aurora.desktop = "minimal";
 
         nixpkgs.overlays = [
           inputs.aurora.inputs.apple-silicon.overlays.default
           inputs.aurora.overlays.default
           oo7
         ];
-
-        services.openssh = {
-          enable = true;
-          openFirewall = true;
-        };
 
         # Installed by Aurora at 26.05; overrides the 25.05 in den.default.
         system.stateVersion = lib.mkForce "26.05";
