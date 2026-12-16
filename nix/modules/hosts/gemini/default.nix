@@ -5,6 +5,19 @@ let
   llmAgents = _final: prev: {
     llm-agents = inputs.llm-agents-nix.packages.${prev.stdenv.hostPlatform.system};
   };
+
+  # oo7 0.6.0 in Aurora's nixpkgs can't unlock /org/freedesktop/secrets/aliases/default,
+  # so 1Password fails to save secrets. Take every oo7 package from nixos-unstable (>= 0.7.1)
+  # together: the PAM module and the daemon changed their socket protocol in 0.7.
+  # Drop once Aurora's nixpkgs ships oo7 >= 0.7.1.
+  oo7 = _final: prev: {
+    inherit (inputs.nixos-unstable.legacyPackages.${prev.stdenv.hostPlatform.system})
+      oo7
+      oo7-pam
+      oo7-portal
+      oo7-server
+      ;
+  };
 in
 {
   # The installed commit. channel-testing (7c56fed) is behind it and fails to build Stage 2
@@ -42,6 +55,7 @@ in
         nixpkgs.overlays = [
           inputs.aurora.inputs.apple-silicon.overlays.default
           inputs.aurora.overlays.default
+          oo7
         ];
 
         services.openssh = {
