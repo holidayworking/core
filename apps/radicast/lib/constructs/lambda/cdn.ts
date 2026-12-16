@@ -1,5 +1,6 @@
 import { CloudFrontClient, CreateInvalidationCommand } from "@aws-sdk/client-cloudfront";
 import { Success, toFailure } from "@core/utils";
+import { randomUUID } from "crypto";
 
 const client = new CloudFrontClient({});
 
@@ -10,10 +11,10 @@ export const invalidateCache = async (distributionId: string, paths: string[]) =
         DistributionId: distributionId,
         InvalidationBatch: {
           Paths: {
-            Quantity: 1,
+            Quantity: paths.length,
             Items: paths,
           },
-          CallerReference: Math.floor(Date.now() / 1000).toString(),
+          CallerReference: randomUUID(),
         },
       }),
     );
