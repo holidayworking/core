@@ -30,8 +30,6 @@ export class GithubActionsOidcStack extends cdk.Stack {
     // Only pushes to main deploy. Pull requests run dependency code before review, so they
     // get a separate role that can only assume the read-only lookup role (`cdk diff --method=template`).
     const roles = [
-      // shortcut: the old role trusts every ref; delete it once the workflows use github-actions-deploy.
-      { id: "Role", policyId: "AssumeRolePolicy", roleName: "github-actions", kinds: deployKinds },
       {
         id: "DeployRole",
         policyId: "DeployRoleAssumeRolePolicy",
