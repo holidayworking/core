@@ -1,0 +1,72 @@
+name: status check
+
+# Reports the conclusion of the whole test workflow as the "status-check" check
+# run that the ruleset requires. A job inside the test workflow can't do this:
+# when a job is never picked up by a runner, GitHub ends the run and skips the
+# remaining jobs without evaluating their `if`, and a skipped check passes.
+on:
+  workflow_run:
+    workflows:
+      - test
+    types:
+      - completed
+      - requested
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  cancel-in-progress: false
+
+jobs:
+  report:
+    permissions:
+      actions: read
+      checks: write
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const { owner, repo } = context.repo;
+
+            if (context.payload.action === 'requested') {
+              const { data: current } = await github.rest.actions.getWorkflowRunAttempt({
+                owner,
+                repo,
+                run_id: run.id,
+                attempt_number: run.run_attempt
+              });
+              if (current.status === 'completed') {
+                core.info('The test run has already completed; leaving its result in place.');
+                return;
+              }
+              await github.rest.checks.create({
+                owner,
+                repo,
+                name: 'status-check',
+                head_sha: run.head_sha,
+                status: 'in_progress',
+                details_url: run.html_url,
+                output: {
+                  title: 'Waiting for the test workflow',
+                  summary: `Waiting for [test #${run.run_number}](${run.html_url}) (attempt ${run.run_attempt}).`
+                }
+              });
+              return;
+            }
+
+            const conclusion = run.conclusion === 'success' ? 'success' : 'failure';
+            await github.rest.checks.create({
+              owner,
+              repo,
+              name: 'status-check',
+              head_sha: run.head_sha,
+              status: 'completed',
+              conclusion,
+              details_url: run.html_url,
+              output: {
+                title: `The test workflow ended with ${run.conclusion}`,
+                summary: `[test #${run.run_number}](${run.html_url}) (attempt ${run.run_attempt}) ended with \`${run.conclusion}\`.`
+              }
+            });
+    timeout-minutes: 5
