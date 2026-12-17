@@ -155,6 +155,17 @@ test("toWatermarkedWebp puts the band at the bottom of the photo as it is displa
   expect(await bandHeightOf(webp)).toBeGreaterThan(0);
 });
 
+test("toWatermarkedWebp shrinks the long edge to 2560 pixels and still draws the band", async () => {
+  const photo = await createPhoto({ exif: CAPTURED_EXIF, height: 3000, width: 4000 });
+
+  const webp = expectSuccess(await toWatermarkedWebp(photo));
+
+  const metadata = await sharp(webp).metadata();
+  expect(metadata.width).toBe(2560);
+  expect(metadata.height).toBe(1920);
+  expect(await bandHeightOf(webp)).toBeGreaterThan(0);
+});
+
 test("toWatermarkedWebp returns Failure when the input is not a valid image", async () => {
   const result = await toWatermarkedWebp(new Uint8Array([0, 1, 2, 3]));
 

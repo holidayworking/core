@@ -10,6 +10,9 @@ sharp.concurrency(1);
 
 sharp.cache(false);
 
+// Keeps the base64 body under the 6 MB limit of a Lambda function URL response.
+const MAX_EDGE = 2560;
+
 const decode = (image: Uint8Array) => sharp(image, { autoOrient: true });
 
 const toResult = async (render: () => Promise<Buffer>) => {
@@ -26,9 +29,13 @@ export const toWebp = (image: Uint8Array, width: number) =>
 export const toWatermarkedWebp = (image: Uint8Array) =>
   toResult(async () => {
     const pipeline = decode(image);
-    // `autoOrient` is the size the photo is displayed at, so the band lands at the bottom of
-    // the photo as it is seen rather than as it is stored.
-    const { autoOrient, exif } = await pipeline.metadata();
-    const overlays = await toWatermarkOverlays(readWatermark(exif), autoOrient);
-    return await (overlays.length > 0 ? pipeline.composite(overlays) : pipeline).webp().toBuffer();
+    const { exif } = await pipeline.metadata();
+    // The band is laid out on the resized pixels, as the photo is displayed rather than stored.
+    const { data, info } = await pipeline
+      .resize({ fit: "inside", height: MAX_EDGE, width: MAX_EDGE, withoutEnlargement: true })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const resized = sharp(data, { raw: info });
+    const overlays = await toWatermarkOverlays(readWatermark(exif), info);
+    return await (overlays.length > 0 ? resized.composite(overlays) : resized).webp().toBuffer();
   });
