@@ -12,6 +12,11 @@
     {
       "matchDatasources": ["docker"],
       "matchPackageNames": ["public.ecr.aws/amazonlinux/amazonlinux"],
+      "minimumReleaseAge": null
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["public.ecr.aws/amazonlinux/amazonlinux"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     }
