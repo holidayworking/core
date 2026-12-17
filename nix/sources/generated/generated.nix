@@ -8,10 +8,10 @@
 {
   claude = {
     pname = "claude";
-    version = "https://downloads.claude.ai/releases/darwin/universal/18.57950.2/Claude-a2c398029e0bbd446dd069781ec3fae5d4c37b59.zip";
+    version = "https://downloads.claude.ai/releases/darwin/universal/19.28495.1/Claude-be6e82c95ab7bafdada597dc61e8c231289b62a4.zip";
     src = fetchurl {
-      url = "https://downloads.claude.ai/releases/darwin/universal/18.57950.2/Claude-a2c398029e0bbd446dd069781ec3fae5d4c37b59.zip";
-      sha256 = "sha256-EkpZJSOPAH4TDu5+ls8s4sxW7t+LfPl0LtIDQ2V4TYA=";
+      url = "https://downloads.claude.ai/releases/darwin/universal/19.28495.1/Claude-be6e82c95ab7bafdada597dc61e8c231289b62a4.zip";
+      sha256 = "sha256-YjlFD/+yo126+PsJgJOdoJ9AP9ryEYliY9naF69OByE=";
     };
   };
   dropbox = {
@@ -25,10 +25,10 @@
   };
   duckstation-darwin = {
     pname = "duckstation-darwin";
-    version = "0.1-12870";
+    version = "0.1-13119";
     src = fetchurl {
-      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-12870/duckstation-mac-release.zip";
-      sha256 = "sha256-+OqxaC/sxdwLwCQPlVeZ77lHHUU3s6eKCOsErS/nXIQ=";
+      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-13119/duckstation-mac-release.zip";
+      sha256 = "sha256-gFtBHjpLd1d3n0mNpjaEwHufqSRKa8u3vjptNQlbWKY=";
     };
   };
   duckstation-linux = {
@@ -41,10 +41,10 @@
   };
   firple = {
     pname = "firple";
-    version = "6.400";
+    version = "6.500";
     src = fetchurl {
-      url = "https://github.com/negset/Firple/releases/download/6.400/Firple.zip";
-      sha256 = "sha256-JyMYNAfMWqF/nPT5mWjPcjE8q8kTesReUTPBZA7+5No=";
+      url = "https://github.com/negset/Firple/releases/download/6.500/Firple.zip";
+      sha256 = "sha256-z1QiZAhFWTj0d6fEw19mtWRTGtALwgIdnjA23uvGuTc=";
     };
   };
   herdr-gitview = {
