@@ -842,6 +842,12 @@ const kvsId = "",
 
 const kvsHandle = cf.kvs(kvsId);
 
+const unauthorized = {
+  statusCode: 401,
+  statusDescription: "Unauthorized",
+  headers: { "www-authenticate": { value: "Basic" } },
+};
+
 // oxlint-disable-next-line no-unused-vars
 async function handler(event) {
   const request = event.request;
@@ -851,34 +857,26 @@ async function handler(event) {
     typeof headers.authorization === "undefined" ||
     typeof headers.authorization.value === "undefined"
   ) {
-    return {
-      statusCode: 401,
-      statusDescription: "Unauthorized",
-      headers: { "www-authenticate": { value: "Basic" } },
-    };
+    return unauthorized;
   }
 
   const encoded = headers.authorization.value.split(" ")[1];
-  const decoded = Buffer.from(encoded, "base64").toString();
-  const userRequest = decoded.split(":")[0];
-  const passRequest = decoded.split(":")[1];
+  const decoded = typeof encoded === "undefined" ? "" : Buffer.from(encoded, "base64").toString();
+  const separator = decoded.indexOf(":");
+  if (separator < 1) {
+    return unauthorized;
+  }
+  const userRequest = decoded.slice(0, separator);
+  const passRequest = decoded.slice(separator + 1);
 
   const exist = await kvsHandle.exists(userRequest);
   if (!exist) {
-    return {
-      statusCode: 401,
-      statusDescription: "Unauthorized",
-      headers: { "www-authenticate": { value: "Basic" } },
-    };
+    return unauthorized;
   }
 
   const passStore = await kvsHandle.get(userRequest);
   if (passStore !== passRequest) {
-    return {
-      statusCode: 401,
-      statusDescription: "Unauthorized",
-      headers: { "www-authenticate": { value: "Basic" } },
-    };
+    return unauthorized;
   }
 
   return request;
