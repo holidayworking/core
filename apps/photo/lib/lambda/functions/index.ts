@@ -26,7 +26,12 @@ const lambdaHandler = async (event: APIGatewayProxyEventV2): Promise<APIGatewayP
     return { statusCode: 500 };
   }
 
-  const requestedKey = decodeURIComponent(event.rawPath.replace(/^\/+/, ""));
+  let requestedKey: string;
+  try {
+    requestedKey = decodeURIComponent(event.rawPath.replace(/^\/+/, ""));
+  } catch {
+    return { statusCode: 404 };
+  }
   if (requestedKey === "") {
     return { statusCode: 404 };
   }

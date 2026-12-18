@@ -66,6 +66,13 @@ test("returns 404 when the request path is empty", async () => {
   expect(getPhotoMock).not.toHaveBeenCalled();
 });
 
+test("returns 404 when the request path is not valid percent-encoding", async () => {
+  const result = await handler(createEvent("/%E0"), createContext());
+
+  expect(result).toStrictEqual({ statusCode: 404 });
+  expect(getPhotoMock).not.toHaveBeenCalled();
+});
+
 test("returns 404 when the object does not exist", async () => {
   getPhotoMock.mockResolvedValue(new Failure(new NotFoundError("not found")));
 
