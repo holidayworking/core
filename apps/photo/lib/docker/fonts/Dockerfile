@@ -1,4 +1,4 @@
-FROM public.ecr.aws/amazonlinux/amazonlinux:2023@sha256:5d271dd33b628252c31c15f5449e50d7c4e9f93badf9342f9b1e2a8d326fbe84
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023@sha256:9285a494aa14d4abba53a79af576ac2662b2a13a103beba224293707a8fd253d
 
 RUN dnf install -y google-noto-sans-fonts \
   && dnf clean all \
