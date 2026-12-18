@@ -1,0 +1,31 @@
+name: test status check
+
+on:
+  # workflow_call cannot work here: its jobs share the run, so they get skipped when a runner is never acquired.
+  # Safe: no checkout or artifacts, and only GitHub-generated payload fields (head_sha, conclusion, html_url) via env.
+  # jactionlint ignore=dangerous-triggers
+  workflow_run:
+    workflows:
+      - test
+    types:
+      - completed
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  # Report the whole run's conclusion: in-run jobs get skipped (= passing) when a runner is never acquired.
+  test-status-check:
+    permissions:
+      statuses: write
+    runs-on: ubuntu-slim
+    steps:
+      - run: gh api "repos/${GH_REPO}/statuses/${HEAD_SHA}" -f context=test-status-check -f state="${STATE}" -f target_url="${RUN_URL}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          STATE: ${{ github.event.workflow_run.conclusion == 'success' && 'success' || 'failure' }}
+    timeout-minutes: 5
