@@ -202,8 +202,8 @@ catalogs:
       specifier: 3.1138.0
       version: 3.1138.0
     '@cspell/dict-people-names':
-      specifier: 1.1.16
-      version: 1.1.16
+      specifier: 1.1.17
+      version: 1.1.17
     '@date-fns/tz':
       specifier: 1.5.0
       version: 1.5.0
@@ -310,7 +310,7 @@ importers:
     devDependencies:
       '@cspell/dict-people-names':
         specifier: 'catalog:'
-        version: 1.1.16
+        version: 1.1.17
       '@types/aws-lambda':
         specifier: 'catalog:'
         version: 8.10.165
@@ -986,8 +986,8 @@ packages:
   '@cspell/dict-npm@5.2.59':
     resolution: {integrity: sha512-TLh621VXkMAz8Ol24Eo/D+TaPD1R03kQhoAOBhbqaqFDmKRTf0akkSw9Jok07tc1ANUsiIXCdXJoREDwwfbbSQ==}
 
-  '@cspell/dict-people-names@1.1.16':
-    resolution: {integrity: sha512-jiV+V32DVdaMqpznnqqNNMNaKFtyaHnZvak7HrVLWulGgobilQk+8NzFO9mtkyDs7Pde7CEGSExBAvc+xZxgeA==}
+  '@cspell/dict-people-names@1.1.17':
+    resolution: {integrity: sha512-t+bl8ihi7fh2U/jgKCnmUPwAIuv4o6x3gXMehhxPRGyR84jrDLY1cQTF6LSr0ZUtOFjEN0AIxath5Tc9P0cPqg==}
 
   '@cspell/dict-php@4.1.3':
     resolution: {integrity: sha512-41oKzl7rLVrrVZA/Gs0ESnP6KliEX7c+IwaaNmOL3PAoHasFDVEmIFeENIzuDdM12UcHT+MlLkAm3Qw/lS/ERA==}
@@ -5743,7 +5743,7 @@ snapshots:
 
   '@cspell/dict-npm@5.2.59': {}
 
-  '@cspell/dict-people-names@1.1.16': {}
+  '@cspell/dict-people-names@1.1.17': {}
 
   '@cspell/dict-php@4.1.3': {}
 
