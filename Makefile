@@ -41,3 +41,7 @@ nixos/build-ami:
 			--type String \
 			--value "$$(jq -r '.[keys[0]]' <<< "$$image_ids")" \
 			--overwrite
+
+microvm/run: HOST = leo
+microvm/run:
+	@nix run .#nixosConfigurations.$(HOST).config.microvm.declaredRunner

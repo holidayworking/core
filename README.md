@@ -10,6 +10,7 @@ My development environment.
 | taurus | MacBook Air (M2, 2022) | macOS |
 | gemini | MacBook Air (M2, 2022) | NixOS |
 | cancer | Amazon EC2             | NixOS |
+| leo    | microVM on macOS       | NixOS |
 
 ## Setup
 
@@ -114,6 +115,20 @@ fprintd-enroll
 
 The first `sudo` after each boot asks for the password; Touch ID works after
 that.
+
+#### microVM on macOS
+
+`leo` runs on a macOS host set up as above with
+[microvm.nix](https://github.com/microvm-nix/microvm.nix) and vfkit. The guest
+is built with the nix-darwin `linux-builder` and mounts the host's `/nix/store`,
+so it keeps no state across restarts.
+
+```shell
+make microvm/run
+```
+
+The console in the terminal logs in as `hidekazu`. Run `sudo poweroff` in the
+guest to stop it.
 
 #### Amazon EC2
 
