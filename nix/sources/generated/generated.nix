@@ -101,6 +101,14 @@
       sha256 = "sha256-l3MMfU3IMc8vtbXuU07Rn4hbIFv4Rwv2sgH5MgRqU6o=";
     };
   };
+  kiri = {
+    pname = "kiri";
+    version = "0.3.3";
+    src = fetchurl {
+      url = "https://github.com/libracoder/kiri/releases/download/v0.3.3/Kiri-0.3.3-arm64.dmg";
+      sha256 = "sha256-n6GnmQjW9xmhBw5HHbG1Mgg0hBvXoCWwIiy+Yn0O2Fs=";
+    };
+  };
   multiviewer = {
     pname = "multiviewer";
     version = "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg";

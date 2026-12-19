@@ -67,6 +67,7 @@
             postInstall = (old.postInstall or "") + "rm -rf $out/Applications/__MACOSX\n";
           }))
           local.dropbox
+          local.kiri
           local.multiviewer
           local.tinycast
           orbstack
