@@ -28,8 +28,6 @@ export class Failure<E extends Error> {
   }
 }
 
-export type PromiseResult<T, E extends Error> = Promise<Result<T, E>>;
-
 // Normalizes a `catch` clause's `unknown` value into a `Failure<Error>`,
 // since values thrown in JavaScript aren't guaranteed to be `Error` instances.
 export const toFailure = (e: unknown): Failure<Error> =>
