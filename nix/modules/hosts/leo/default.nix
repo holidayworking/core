@@ -14,8 +14,6 @@
 
     microvm = {
       hypervisor = "vfkit";
-      mem = 4 * 1024;
-      vcpu = 4;
 
       interfaces = [
         {
@@ -24,6 +22,8 @@
           mac = "02:00:00:00:00:01";
         }
       ];
+
+      mem = 4 * 1024;
 
       # Mount the host's /nix/store instead of copying the closure into a disk image.
       shares = [
@@ -34,6 +34,8 @@
           mountPoint = "/nix/.ro-store";
         }
       ];
+
+      vcpu = 4;
 
       # vfkit runs on the macOS host, so take the runner's packages from aarch64-darwin.
       vmHostPackages = inputs.nixpkgs.legacyPackages.aarch64-darwin;
