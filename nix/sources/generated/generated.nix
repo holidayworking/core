@@ -8,35 +8,35 @@
 {
   claude = {
     pname = "claude";
-    version = "https://downloads.claude.ai/releases/darwin/universal/19.28495.1/Claude-be6e82c95ab7bafdada597dc61e8c231289b62a4.zip";
+    version = "https://downloads.claude.ai/releases/darwin/universal/19.39161.4/Claude-bdcc341237f0c18e7a65968e2f60a781969860d6.zip";
     src = fetchurl {
-      url = "https://downloads.claude.ai/releases/darwin/universal/19.28495.1/Claude-be6e82c95ab7bafdada597dc61e8c231289b62a4.zip";
-      sha256 = "sha256-YjlFD/+yo126+PsJgJOdoJ9AP9ryEYliY9naF69OByE=";
+      url = "https://downloads.claude.ai/releases/darwin/universal/19.39161.4/Claude-bdcc341237f0c18e7a65968e2f60a781969860d6.zip";
+      sha256 = "sha256-jMmZONvR8kejvkujS18mSzPYZWoS5BJqDs+9f7RU3uI=";
     };
   };
   dropbox = {
     pname = "dropbox";
-    version = "282.4.9012";
+    version = "283.4.6250";
     src = fetchurl {
-      url = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20282.4.9012.arm64.dmg";
-      name = "Dropbox-282.4.9012.arm64.dmg";
-      sha256 = "sha256-dFHIsP2scox8akOZADq9wGHFVg3Q2dKhJ8oQL9RWMdA=";
+      url = "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.arm64.dmg";
+      name = "Dropbox-283.4.6250.arm64.dmg";
+      sha256 = "sha256-VsAbM/f2hs7Fs8SWdggBzn4auLb73E1r050/7aVYLP8=";
     };
   };
   duckstation-darwin = {
     pname = "duckstation-darwin";
-    version = "0.1-13119";
+    version = "0.1-13173";
     src = fetchurl {
-      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-13119/duckstation-mac-release.zip";
-      sha256 = "sha256-gFtBHjpLd1d3n0mNpjaEwHufqSRKa8u3vjptNQlbWKY=";
+      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-13173/duckstation-mac-release.zip";
+      sha256 = "sha256-YSdlWyRMuijnsou8TI18B+kgyvL82CC007loNGQGw/I=";
     };
   };
   duckstation-linux = {
     pname = "duckstation-linux";
-    version = "ada62605141b8847e8d85d90ff978ba9c5228a1d";
+    version = "9630c98eec86f97291a03e15ad54621c19151bc6";
     src = fetchurl {
       url = "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-arm64.AppImage";
-      sha256 = "sha256-oq6vPuFNIxjjgdkf0uWhkeSd5WrpY1ConINF2CcmcVE=";
+      sha256 = "sha256-fHPTkxroKbCYBmij2Q5qYQMlxb3yAiUMh/TPiIUeMqk=";
     };
   };
   firple = {
@@ -119,10 +119,10 @@
   };
   tinycast = {
     pname = "tinycast";
-    version = "0.19.1";
+    version = "0.22.0";
     src = fetchurl {
-      url = "https://github.com/abue-ammar/tinycast/releases/download/v0.19.1/Tinycast-0.19.1.zip";
-      sha256 = "sha256-hH7q9iI/oFViRpWsKl9dPUzZALejUXnSf7mXYHgn4Lc=";
+      url = "https://github.com/abue-ammar/tinycast/releases/download/v0.22.0/Tinycast-0.22.0.zip";
+      sha256 = "sha256-wSPxvh+8silIKZv7J/GPSEBGyBRqzdzlunC2BRitHsY=";
     };
   };
 }
