@@ -32,7 +32,6 @@
 
         shellHook =
           let
-            vp = lib.getExe pkgs.vite-plus;
             mcpConfig = inputs.mcp-servers-nix.lib.mkConfig pkgs {
               settings.servers.textlint = {
                 args = [
@@ -41,7 +40,7 @@
                   "--mcp"
                 ];
 
-                command = vp;
+                command = lib.getExe pkgs.vite-plus;
               };
             };
           in
@@ -51,11 +50,12 @@
             # sam itself is a wrapped binary and does not need it.
             unset PYTHONPATH
 
-            if [ ! -f "$HOME/.config/vite-plus/env" ]; then
-              ${vp} env setup
-            fi
+            {
+              vp env setup --refresh
+              vp env on pnpm
+            } < /dev/null > /dev/null 2>&1
             source "$HOME/.config/vite-plus/env"
-            ${vp} install
+            vp install
 
             ln -sfn ${mcpConfig} .mcp.json
           '';
