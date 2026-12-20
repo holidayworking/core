@@ -7,6 +7,7 @@
 
   perSystem =
     {
+      lib,
       pkgs,
       system,
       ...
@@ -39,7 +40,7 @@
                   "--mcp"
                 ];
 
-                command = "vp";
+                command = lib.getExe pkgs.vite-plus;
               };
             };
           in
@@ -49,9 +50,11 @@
             # sam itself is a wrapped binary and does not need it.
             unset PYTHONPATH
 
-            vp env setup --refresh > /dev/null
+            {
+              vp env setup --refresh
+              vp env on pnpm
+            } < /dev/null > /dev/null 2>&1
             source "$HOME/.config/vite-plus/env"
-            vp env on pnpm > /dev/null
             vp install
 
             ln -sfn ${mcpConfig} .mcp.json
