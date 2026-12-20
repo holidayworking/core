@@ -91,7 +91,20 @@ ssh "$GEMINI" "chmod 600 ~/.config/sops/age/keys.txt"
 ssh "$GEMINI"
 ```
 
-On the MacBook Air:
+On the MacBook Air, first relabel the EFI system partition. The installer
+labels it `EFI - AUROR`, but the `gemini` configuration mounts `/boot/efi` by
+the `AURORA_EFI` label. Check that `AURORA_EFI` appears alongside
+`AURORA_BOOT` and `AURORA_ROOT`:
+
+```shell
+sudo fatlabel "$(findmnt -no SOURCE /boot/efi)" AURORA_EFI
+ls -l /dev/disk/by-label/
+```
+
+`fatlabel` may warn that the boot sector differs from its backup at offset 65;
+that is the dirty flag of the mounted volume and is harmless.
+
+Then switch:
 
 ```shell
 mkdir -p ~/src/github.com/holidayworking
