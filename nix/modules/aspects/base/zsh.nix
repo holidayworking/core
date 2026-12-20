@@ -13,6 +13,7 @@
           shell = "zsh";
 
           plugins = {
+            helpers.github = "zpm-zsh/helpers";
             ls.github = "zpm-zsh/ls";
             zsh-autosuggestions.github = "zsh-users/zsh-autosuggestions";
             zsh-completions.github = "zsh-users/zsh-completions";
