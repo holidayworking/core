@@ -162,6 +162,21 @@
         },
         "version": "17.0.0"
     },
+    "kiri": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "kiri",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-n6GnmQjW9xmhBw5HHbG1Mgg0hBvXoCWwIiy+Yn0O2Fs=",
+            "type": "url",
+            "url": "https://github.com/libracoder/kiri/releases/download/v0.3.3/Kiri-0.3.3-arm64.dmg"
+        },
+        "version": "0.3.3"
+    },
     "multiviewer": {
         "cargoLock": null,
         "date": null,

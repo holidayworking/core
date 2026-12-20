@@ -51,6 +51,12 @@ src.from_pattern = 'v(.+)'
 src.to_pattern = '\1'
 fetch.url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v$ver/Karabiner-Elements-$ver.dmg"
 
+[kiri]
+src.github = "libracoder/kiri"
+src.from_pattern = 'v(.+)'
+src.to_pattern = '\1'
+fetch.url = "https://github.com/libracoder/kiri/releases/download/v$ver/Kiri-$ver-arm64.dmg"
+
 # Download URLs carry a per-release token, so track the whole arm64 dmg URL
 # from the releases API and derive the version from it in the package.
 [multiviewer]

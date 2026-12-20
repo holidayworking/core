@@ -20,6 +20,8 @@
 
       system.defaults = {
         CustomUserPreferences = {
+          "com.apple.airplay".AirPlayReceiverEnabled = false;
+
           "com.apple.Safari" = {
             AutoFillPasswords = false;
             AutoOpenSafeDownloads = false;
@@ -53,29 +55,33 @@
     };
 
     homeManager = { lib, pkgs, ... }: {
-      home.packages =
-        with pkgs;
-        [
-          ffmpeg
-          local.duckstation
-          local.radigo
-        ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-          (appcleaner.overrideAttrs (old: {
-            # The upstream zip ships Finder's __MACOSX metadata, which would otherwise
-            # be copied into ~/Applications/Home Manager Apps next to the app.
-            postInstall = (old.postInstall or "") + "rm -rf $out/Applications/__MACOSX\n";
-          }))
-          local.dropbox
-          local.multiviewer
-          local.tinycast
-          orbstack
-          slack
-          terminal-notifier
-          the-unarchiver
-          utm
-        ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ maestral-gui ];
+      home = {
+        packages =
+          with pkgs;
+          [
+            ffmpeg
+            local.duckstation
+            local.radigo
+          ]
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+            (appcleaner.overrideAttrs (old: {
+              # The upstream zip ships Finder's __MACOSX metadata, which would otherwise
+              # be copied into ~/Applications/Home Manager Apps next to the app.
+              postInstall = (old.postInstall or "") + "rm -rf $out/Applications/__MACOSX\n";
+            }))
+            local.dropbox
+            local.kiri
+            local.multiviewer
+            local.tinycast
+            slack
+            terminal-notifier
+            the-unarchiver
+            utm
+          ]
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ maestral-gui ];
+
+        sessionPath = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "$HOME/.kiri/bin" ];
+      };
 
       programs = {
         google-chrome.enable = true;
