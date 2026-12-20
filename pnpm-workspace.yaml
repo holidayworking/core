@@ -3,9 +3,6 @@ packages:
   - packages/*
   - infrastructures/*
 
-allowBuilds:
-  aws-sdk: true
-
 catalog:
   "@aws-lambda-powertools/logger": 2.37.0
   "@aws-lambda-powertools/parameters": 2.37.0
@@ -52,8 +49,4 @@ minimumReleaseAgeExclude:
   - "@aws-sdk/signature-v4a@3.1056.0"
 overrides:
   vite@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"
+  "vite:peer": "*"
