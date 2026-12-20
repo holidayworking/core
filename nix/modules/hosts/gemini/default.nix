@@ -45,7 +45,10 @@ in
           inputs.aurora.nixosModules.installed
         ];
 
-        aurora.desktop = "minimal";
+        aurora = {
+          desktop = "minimal";
+          imageLayout = lib.mkForce null;
+        };
 
         nixpkgs.overlays = [
           inputs.aurora.inputs.apple-silicon.overlays.default
