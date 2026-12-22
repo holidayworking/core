@@ -8,10 +8,10 @@
 {
   claude = {
     pname = "claude";
-    version = "https://downloads.claude.ai/releases/darwin/universal/19.39161.4/Claude-bdcc341237f0c18e7a65968e2f60a781969860d6.zip";
+    version = "https://downloads.claude.ai/releases/darwin/universal/19.39161.7/Claude-8886f361d995f1da5d3c7526d77094a0002371a4.zip";
     src = fetchurl {
-      url = "https://downloads.claude.ai/releases/darwin/universal/19.39161.4/Claude-bdcc341237f0c18e7a65968e2f60a781969860d6.zip";
-      sha256 = "sha256-jMmZONvR8kejvkujS18mSzPYZWoS5BJqDs+9f7RU3uI=";
+      url = "https://downloads.claude.ai/releases/darwin/universal/19.39161.7/Claude-8886f361d995f1da5d3c7526d77094a0002371a4.zip";
+      sha256 = "sha256-UmW4uHty7li0QS6tP7bc1DiyfeznHwyyudcc5f5Khm8=";
     };
   };
   dropbox = {
