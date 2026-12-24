@@ -8,10 +8,10 @@
 {
   claude = {
     pname = "claude";
-    version = "https://downloads.claude.ai/releases/darwin/universal/19.39161.7/Claude-8886f361d995f1da5d3c7526d77094a0002371a4.zip";
+    version = "https://downloads.claude.ai/releases/darwin/universal/19.56994.1/Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.zip";
     src = fetchurl {
-      url = "https://downloads.claude.ai/releases/darwin/universal/19.39161.7/Claude-8886f361d995f1da5d3c7526d77094a0002371a4.zip";
-      sha256 = "sha256-UmW4uHty7li0QS6tP7bc1DiyfeznHwyyudcc5f5Khm8=";
+      url = "https://downloads.claude.ai/releases/darwin/universal/19.56994.1/Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.zip";
+      sha256 = "sha256-B4xr+J8Y9xdLJvMb4U1uVnHG1v/I/1b0DwlqdK+RJtI=";
     };
   };
   dropbox = {
@@ -103,26 +103,26 @@
   };
   kiri = {
     pname = "kiri";
-    version = "0.3.3";
+    version = "0.3.4";
     src = fetchurl {
-      url = "https://github.com/libracoder/kiri/releases/download/v0.3.3/Kiri-0.3.3-arm64.dmg";
-      sha256 = "sha256-n6GnmQjW9xmhBw5HHbG1Mgg0hBvXoCWwIiy+Yn0O2Fs=";
+      url = "https://github.com/libracoder/kiri/releases/download/v0.3.4/Kiri-0.3.4-arm64.dmg";
+      sha256 = "sha256-WNeL9oEqFRPXiYnT6ewYFbzySP27vSD+183E0q5L4ZM=";
     };
   };
   multiviewer = {
     pname = "multiviewer";
-    version = "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg";
+    version = "https://releases.multiviewer.app/v/2.18.1/1/4e4R694qwLd9Drgzm7ujix18hcONwv3o/MultiViewer-2.18.1-arm64.dmg";
     src = fetchurl {
-      url = "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg";
-      sha256 = "sha256-11nHeTUQ3TK26T8lbhjjpkhGRymu/5/NawJkO/TkHzU=";
+      url = "https://releases.multiviewer.app/v/2.18.1/1/4e4R694qwLd9Drgzm7ujix18hcONwv3o/MultiViewer-2.18.1-arm64.dmg";
+      sha256 = "sha256-FLxmKxGxRPIeP3DlMbglhGUuk+5y54tW953xsOqR23A=";
     };
   };
   tinycast = {
     pname = "tinycast";
-    version = "0.22.0";
+    version = "0.23.0";
     src = fetchurl {
-      url = "https://github.com/abue-ammar/tinycast/releases/download/v0.22.0/Tinycast-0.22.0.zip";
-      sha256 = "sha256-wSPxvh+8silIKZv7J/GPSEBGyBRqzdzlunC2BRitHsY=";
+      url = "https://github.com/abue-ammar/tinycast/releases/download/v0.23.0/Tinycast-0.23.0.zip";
+      sha256 = "sha256-NsQNn6kO/AhAxm8DMExP5rE0Im8yEZoaSH579sAIL0Q=";
     };
   };
 }
