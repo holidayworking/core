@@ -1,0 +1,12 @@
+diff --git a/timeshift_compat.go b/timeshift_compat.go
+index 33c00d2..0580617 100644
+--- a/timeshift_compat.go
++++ b/timeshift_compat.go
+@@ -80,7 +80,6 @@ func getTimeshiftChunklistCompat(ctx context.Context, client *radiko.Client, sta
+ 			q.Set("end_at", prog.To)
+ 			q.Set("to", prog.To)
+ 			q.Set("seek", seek.In(location).Format("20060102150405"))
+-			q.Set("preroll", "2")
+ 			q.Set("l", "15")
+ 			q.Set("lsid", randomLSIDCompat())
+ 			q.Set("type", timeshiftPlaylistType(client))

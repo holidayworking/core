@@ -7,5 +7,8 @@ COPY --from=ffmpeg /ffprobe /asset/bin/ffprobe
 
 ADD https://github.com/yfujikaw/radigo.git#bb1a26850bbf4d4a7809d35b2f4a97cf77611d08 /tmp/radigo
 
+# Drop the preroll: it fills every 15s window, so nothing else gets recorded.
 RUN cd /tmp/radigo \
+  && grep -q '"preroll"' timeshift_compat.go \
+  && sed -i '/"preroll"/d' timeshift_compat.go \
   && CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /asset/bin/radigo ./cmd/radigo

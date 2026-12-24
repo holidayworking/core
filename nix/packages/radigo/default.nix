@@ -33,8 +33,12 @@ buildGoModule {
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
-  # Record stations outside the current area with radiko premium (area free).
-  patches = [ ../../patches/radigo-areafree-timefree.patch ];
+  patches = [
+    # Record stations outside the current area with radiko premium (area free).
+    ../../patches/radigo-areafree-timefree.patch
+    # Drop the preroll: it fills every 15s window, so nothing else gets recorded.
+    ../../patches/radigo-timefree-preroll.patch
+  ];
 
   # radigo looks up ffmpeg on PATH at runtime.
   postInstall = ''
