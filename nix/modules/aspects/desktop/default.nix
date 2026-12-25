@@ -69,6 +69,7 @@
               # be copied into ~/Applications/Home Manager Apps next to the app.
               postInstall = (old.postInstall or "") + "rm -rf $out/Applications/__MACOSX\n";
             }))
+            lmstudio
             local.dropbox
             local.kiri
             local.multiviewer
@@ -80,7 +81,10 @@
           ]
           ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ maestral-gui ];
 
-        sessionPath = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "$HOME/.kiri/bin" ];
+        sessionPath = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+          "$HOME/.kiri/bin"
+          "$HOME/.lmstudio/bin"
+        ];
       };
 
       programs = {
