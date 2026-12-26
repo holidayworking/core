@@ -86,7 +86,13 @@ in
       lsp.servers = {
         bashls.enable = true;
         jsonls.enable = true;
-        nixd.enable = true;
+
+        nixd = {
+          enable = true;
+          # shortcut: nixd 2.9.4 doesn't build with LLVM 23, drop once nixpkgs-unstable has NixOS/nixpkgs#606829.
+          package = pkgs.nixd.override { llvmPackages = pkgs.llvmPackages_21; };
+        };
+
         oxfmt = vpServer "fmt";
         oxlint = vpServer "lint";
         taplo.enable = true;

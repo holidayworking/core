@@ -52,6 +52,17 @@
         programs.herdr = {
           enable = true;
 
+          # shortcut: zig 0.16 doesn't build with clang 23 on macOS, drop once nixpkgs fixes it.
+          package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+            pkgs.herdr.override {
+              zig_0_16 = pkgs.zig_0_16.overrideAttrs (old: {
+                env = old.env // {
+                  NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+                };
+              });
+            }
+          );
+
           plugins = [
             pkgs.local.herdr-gitview
             pkgs.local.herdr-nvim
