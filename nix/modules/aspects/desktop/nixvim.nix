@@ -46,7 +46,7 @@ in
     };
   };
 
-  den.aspects.base.homeManager = { pkgs, ... }: {
+  den.aspects.desktop.homeManager = { pkgs, ... }: {
     imports = [ inputs.nixvim.homeModules.nixvim ];
 
     programs.nixvim = { config, ... }: {

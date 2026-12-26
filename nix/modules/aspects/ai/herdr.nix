@@ -3,9 +3,9 @@
   # reboot, and herdr's first server after boot reuses one of those dead sockets for its
   # panes over $SSH_AUTH_SOCK. `!` limits the cleanup to boot: every switch also runs
   # `systemd-tmpfiles --remove`, which would delete the sockets of live SSH sessions.
-  den.aspects.base.nixos.systemd.tmpfiles.rules = [ "R! /home/*/.ssh/agent/s.*" ];
+  den.aspects.ai.nixos.systemd.tmpfiles.rules = [ "R! /home/*/.ssh/agent/s.*" ];
 
-  den.aspects.base.homeManager =
+  den.aspects.ai.homeManager =
     {
       lib,
       pkgs,
