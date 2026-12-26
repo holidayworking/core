@@ -67,7 +67,17 @@
             modmap = [
               {
                 name = "Global";
-                remap.CapsLock = "Ctrl_L";
+
+                remap = {
+                  CapsLock = "Ctrl_L";
+
+                  # fcitx5 toggles the IME on Hangul by default. The us layout has no
+                  # Zenkaku_Hankaku. Only a tap toggles, so Fn+<key> still works.
+                  Fn = {
+                    alone = "Hangeul";
+                    held = "Fn";
+                  };
+                };
               }
             ];
           };
