@@ -26,7 +26,6 @@
         ignores = [
           ".DS_Store"
           ".claude/settings.local.json"
-          ".codegraph"
           "docker-compose.override.yml"
         ];
 
