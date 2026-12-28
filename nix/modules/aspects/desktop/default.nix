@@ -94,7 +94,10 @@
           pkgs.local.herdr-terminal-notifier
         ];
 
-        obsidian.enable = true;
+        obsidian = {
+          enable = true;
+          cli.enable = true;
+        };
 
         yt-dlp.enable = true;
       };
