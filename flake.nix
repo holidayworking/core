@@ -33,6 +33,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    kiri = {
+      url = "github:libracoder/kiri/v0.3.4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     llm-agents-nix.url = "github:numtide/llm-agents.nix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
     mcp-servers-nix = {

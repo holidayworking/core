@@ -71,7 +71,6 @@
             }))
             lmstudio
             local.dropbox
-            local.kiri
             local.multiviewer
             local.tinycast
             slack
@@ -81,10 +80,7 @@
           ]
           ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ maestral-gui ];
 
-        sessionPath = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-          "$HOME/.kiri/bin"
-          "$HOME/.lmstudio/bin"
-        ];
+        sessionPath = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "$HOME/.lmstudio/bin" ];
       };
 
       programs = {
