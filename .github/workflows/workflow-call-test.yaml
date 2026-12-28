@@ -40,6 +40,7 @@ jobs:
       - nix-check
     runs-on: ubuntu-slim
     outputs:
+      hugo: ${{ steps.filter.outputs.hugo }}
       radicast: ${{ steps.filter.outputs.radicast }}
       photo: ${{ steps.filter.outputs.photo }}
       aws-infrastructure: ${{ steps.filter.outputs.aws-infrastructure }}
@@ -49,6 +50,12 @@ jobs:
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           filters: |
+            hugo:
+              - "apps/hugo/**"
+              - .github/workflows/test.yaml
+              - .github/workflows/workflow-call-test.yaml
+              - flake.lock
+              - nix/modules/flake-parts/packages.nix
             radicast:
               - "apps/radicast/**"
               - "packages/**"
@@ -99,6 +106,22 @@ jobs:
           cache: true
       - run: vp install
       - run: vp test
+    timeout-minutes: 10
+
+  hugo-build:
+    permissions:
+      contents: read
+    needs:
+      - changes
+    if: ${{ needs.changes.outputs.hugo == 'true' }}
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: "false"
+          submodules: recursive
+      - uses: NixOS/nix-installer-action@a327cb1833c3e1477682d112e58a40b219d22b78 # v1.1.1
+      - run: nix build '.?submodules=1#build-hugo'
     timeout-minutes: 10
 
   radicast-diff:
