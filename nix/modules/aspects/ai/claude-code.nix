@@ -91,11 +91,6 @@
               failIfUnavailable = true;
             };
 
-            statusLine = {
-              command = "${lib.getExe pkgs.llm-agents.ccusage} statusline";
-              type = "command";
-            };
-
             theme = "auto";
           };
         };
