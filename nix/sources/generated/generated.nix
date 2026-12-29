@@ -6,14 +6,6 @@
   dockerTools,
 }:
 {
-  claude = {
-    pname = "claude";
-    version = "https://downloads.claude.ai/releases/darwin/universal/19.56994.1/Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.zip";
-    src = fetchurl {
-      url = "https://downloads.claude.ai/releases/darwin/universal/19.56994.1/Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.zip";
-      sha256 = "sha256-B4xr+J8Y9xdLJvMb4U1uVnHG1v/I/1b0DwlqdK+RJtI=";
-    };
-  };
   dropbox = {
     pname = "dropbox";
     version = "283.4.6250";

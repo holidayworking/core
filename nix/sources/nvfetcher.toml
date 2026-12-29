@@ -1,10 +1,3 @@
-# Download URLs carry a per-release hash, so track the whole zip URL from the
-# auto-update feed and derive the version from it in the package.
-[claude]
-src.webpage = "https://downloads.claude.ai/releases/darwin/universal/RELEASES.json"
-src.regex = '"url":\s*"(https://downloads\.claude\.ai/releases/darwin/universal/[\d.]+/Claude-[0-9a-f]+\.zip)"'
-fetch.url = "$ver"
-
 # The download endpoint only redirects to the versioned dmg, so read the
 # version from its Location header (the same source Homebrew's livecheck uses).
 [dropbox]
