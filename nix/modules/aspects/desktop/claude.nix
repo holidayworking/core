@@ -12,6 +12,13 @@
         ...
       }:
       let
+        # Chromium doesn't recognise umbriel as a desktop, so without the flag it skips the
+        # Secret Service and Claude Desktop asks for authorization on every launch.
+        # The macOS build ignores commandLineArgs.
+        claude-desktop = pkgs.llm-agents.claude-desktop.override {
+          commandLineArgs = "--password-store=gnome-libsecret";
+        };
+
         configPath =
           if pkgs.stdenv.hostPlatform.isDarwin then
             "${config.home.homeDirectory}/Library/Application Support/Claude/claude_desktop_config.json"
@@ -41,7 +48,7 @@
             }
           );
 
-          packages = [ pkgs.llm-agents.claude-desktop ];
+          packages = [ claude-desktop ];
         };
 
         mcp-servers.settings.servers = { };
@@ -50,7 +57,7 @@
           enable = true;
 
           entries = [
-            "${pkgs.llm-agents.claude-desktop}/share/applications/com.anthropic.Claude.desktop"
+            "${claude-desktop}/share/applications/com.anthropic.Claude.desktop"
           ];
         };
       };
