@@ -78,7 +78,10 @@
             the-unarchiver
             utm
           ]
-          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ maestral-gui ];
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            maestral-gui
+            wl-clipboard
+          ];
 
         sessionPath = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "$HOME/.lmstudio/bin" ];
       };
