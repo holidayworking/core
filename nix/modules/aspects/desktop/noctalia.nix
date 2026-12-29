@@ -51,6 +51,8 @@
                       enabled = true;
 
                       pinned = [
+                        "com.anthropic.Claude"
+                        "md.obsidian.Obsidian"
                         "google-chrome"
                         "com.mitchellh.ghostty"
                       ];
