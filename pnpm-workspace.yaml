@@ -13,7 +13,7 @@ catalog:
   "@cspell/dict-people-names": 1.1.17
   "@date-fns/tz": 1.5.0
   "@middy/core": 7.9.2
-  "@types/aws-lambda": 8.10.165
+  "@types/aws-lambda": 8.10.166
   "@types/ejs": 3.1.5
   "@types/node": 26.6.12
   aws-cdk: 2.1151.0
