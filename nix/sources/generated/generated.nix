@@ -73,18 +73,6 @@
       };
     };
   };
-  herdr-terminal-notifier = {
-    pname = "herdr-terminal-notifier";
-    version = "ddbbd91194b94a6c180118084edb8b4efc76b7a1";
-    src = fetchFromGitHub {
-      owner = "dot";
-      repo = "herdr-terminal-notifier";
-      rev = "ddbbd91194b94a6c180118084edb8b4efc76b7a1";
-      fetchSubmodules = false;
-      sha256 = "sha256-h6d9ODz+63vcYpEc2bgyVYcm/TfCkZGsdtc2yWT5wQc=";
-    };
-    date = "2026-12-30";
-  };
   karabiner-elements = {
     pname = "karabiner-elements";
     version = "17.0.0";

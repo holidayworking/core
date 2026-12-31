@@ -74,7 +74,6 @@
             local.multiviewer
             local.tinycast
             slack
-            terminal-notifier
             the-unarchiver
             utm
           ]
@@ -90,10 +89,6 @@
       programs = {
         google-chrome.enable = true;
 
-        herdr.plugins = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-          pkgs.local.herdr-terminal-notifier
-        ];
-
         obsidian = {
           enable = true;
           cli.enable = true;
@@ -102,24 +97,13 @@
         yt-dlp.enable = true;
       };
 
-      xdg = {
-        autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-          enable = true;
+      xdg.autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        enable = true;
 
-          entries = [
-            "${pkgs.maestral-gui}/share/applications/maestral.desktop"
-            "${pkgs.slacky}/share/applications/slacky.desktop"
-          ];
-        };
-
-        # Bring Ghostty to the front after focusing the agent's pane, so clicking a
-        # notification also works while another app is in front. The plugin runs
-        # this through a shell, so `;` chains the second command.
-        configFile."herdr/plugins/config/dot.terminal-notifier/config.env" =
-          lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
-            {
-              text = "CLICK_COMMAND='agent focus {pane}; /usr/bin/open -b com.mitchellh.ghostty'\n";
-            };
+        entries = [
+          "${pkgs.maestral-gui}/share/applications/maestral.desktop"
+          "${pkgs.slacky}/share/applications/slacky.desktop"
+        ];
       };
     };
   };

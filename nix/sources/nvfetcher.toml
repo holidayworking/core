@@ -34,10 +34,6 @@ src.github_tag = "ChmaraX/herdr-nvim"
 fetch.github = "ChmaraX/herdr-nvim"
 cargo_lock = ["Cargo.lock"]
 
-[herdr-terminal-notifier]
-src.git = "https://github.com/dot/herdr-terminal-notifier"
-fetch.github = "dot/herdr-terminal-notifier"
-
 [karabiner-elements]
 src.github = "pqrs-org/Karabiner-Elements"
 src.from_pattern = 'v(.+)'
