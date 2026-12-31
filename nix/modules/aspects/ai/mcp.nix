@@ -17,17 +17,13 @@
         nixos = {
           enable = true;
 
-          # shortcut: one anthropic and one fastmcp test fail on macOS, drop once nixpkgs disables or fixes them.
+          # shortcut: one fastmcp test fails on macOS, drop once nixpkgs disables or fixes them.
           package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
             pkgs.mcp-nixos.override {
               python3Packages = pkgs.python3Packages.overrideScope (
                 _final: prev: {
-                  anthropic = prev.anthropic.overridePythonAttrs (old: {
-                    disabledTests = old.disabledTests ++ [ "test_aiohttp_refused_connection_is_not_a_timeout" ];
-                  });
-
                   fastmcp = prev.fastmcp.overridePythonAttrs (old: {
-                    disabledTests = old.disabledTests ++ [ "test_storage_data_structure" ];
+                    disabledTests = old.disabledTests ++ [ "test_rejects_unlisted_host_or_origin_for_open_session" ];
                   });
                 }
               );
