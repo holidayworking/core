@@ -17,18 +17,18 @@
   };
   duckstation-darwin = {
     pname = "duckstation-darwin";
-    version = "0.1-13173";
+    version = "0.1-13282";
     src = fetchurl {
-      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-13173/duckstation-mac-release.zip";
-      sha256 = "sha256-YSdlWyRMuijnsou8TI18B+kgyvL82CC007loNGQGw/I=";
+      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-13282/duckstation-mac-release.zip";
+      sha256 = "sha256-oeODjPHe0v1RUdJM7bVLwKVgkKv+Y+kUk2duV8wYjuM=";
     };
   };
   duckstation-linux = {
     pname = "duckstation-linux";
-    version = "9630c98eec86f97291a03e15ad54621c19151bc6";
+    version = "c9c53b00cd816afabb02efa3c3be60873550bce9";
     src = fetchurl {
       url = "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-arm64.AppImage";
-      sha256 = "sha256-fHPTkxroKbCYBmij2Q5qYQMlxb3yAiUMh/TPiIUeMqk=";
+      sha256 = "sha256-AYyo0sTuBVb6TqRRXXKx2gnxNl487TYYRYeI6Yxyj1s=";
     };
   };
   firple = {
@@ -75,15 +75,15 @@
   };
   herdr-terminal-notifier = {
     pname = "herdr-terminal-notifier";
-    version = "321cb6e18df7c5e42030c019ed9e7c812f8998f5";
+    version = "ddbbd91194b94a6c180118084edb8b4efc76b7a1";
     src = fetchFromGitHub {
       owner = "dot";
       repo = "herdr-terminal-notifier";
-      rev = "321cb6e18df7c5e42030c019ed9e7c812f8998f5";
+      rev = "ddbbd91194b94a6c180118084edb8b4efc76b7a1";
       fetchSubmodules = false;
-      sha256 = "sha256-hw/MBb7ND/FdQ7CbnpJDSBNf1Qb/g74ntariURwNRQU=";
+      sha256 = "sha256-h6d9ODz+63vcYpEc2bgyVYcm/TfCkZGsdtc2yWT5wQc=";
     };
-    date = "2026-09-07";
+    date = "2026-12-30";
   };
   karabiner-elements = {
     pname = "karabiner-elements";
