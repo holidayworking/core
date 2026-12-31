@@ -52,6 +52,7 @@
 
                       pinned = [
                         "com.anthropic.Claude"
+                        "slacky"
                         "md.obsidian.Obsidian"
                         "google-chrome"
                         "com.mitchellh.ghostty"

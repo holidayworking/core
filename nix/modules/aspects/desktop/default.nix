@@ -80,6 +80,7 @@
           ]
           ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             maestral-gui
+            slacky
             wl-clipboard
           ];
 
@@ -105,7 +106,10 @@
         autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           enable = true;
 
-          entries = [ "${pkgs.maestral-gui}/share/applications/maestral.desktop" ];
+          entries = [
+            "${pkgs.maestral-gui}/share/applications/maestral.desktop"
+            "${pkgs.slacky}/share/applications/slacky.desktop"
+          ];
         };
 
         # Bring Ghostty to the front after focusing the agent's pane, so clicking a
