@@ -111,27 +111,6 @@
         },
         "version": "v1.4.0"
     },
-    "herdr-terminal-notifier": {
-        "cargoLock": null,
-        "date": "2026-12-30",
-        "extract": null,
-        "name": "herdr-terminal-notifier",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "dot",
-            "repo": "herdr-terminal-notifier",
-            "rev": "ddbbd91194b94a6c180118084edb8b4efc76b7a1",
-            "sha256": "sha256-h6d9ODz+63vcYpEc2bgyVYcm/TfCkZGsdtc2yWT5wQc=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "ddbbd91194b94a6c180118084edb8b4efc76b7a1"
-    },
     "karabiner-elements": {
         "cargoLock": null,
         "date": null,

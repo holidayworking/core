@@ -160,6 +160,8 @@
                       {
                         default_fullscreen = true;
                         default_workspace = "3";
+                        # Let a click on its notification bring it to the front.
+                        focus_on_activate = true;
                         match.app_id = "^com\\.mitchellh\\.ghostty$";
                       }
                     ];
