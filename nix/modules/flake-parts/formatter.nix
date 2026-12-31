@@ -36,15 +36,8 @@
 
         settings = {
           formatter = {
-            ghalint = {
-              command = lib.getExe pkgs.ghalint;
-              includes = workflows;
-
-              options = [ "run" ];
-            };
-
-            jactionlint = {
-              command = lib.getExe pkgs.jactionlint;
+            arbitre = {
+              command = lib.getExe pkgs.arbitre;
               includes = workflows;
 
               options = [
@@ -53,6 +46,13 @@
                 "--shellcheck=${lib.getExe pkgs.shellcheck}"
                 "--pyflakes=${lib.getExe pkgs.python3Packages.pyflakes}"
               ];
+            };
+
+            ghalint = {
+              command = lib.getExe pkgs.ghalint;
+              includes = workflows;
+
+              options = [ "run" ];
             };
           };
 
