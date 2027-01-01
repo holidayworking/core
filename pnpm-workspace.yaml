@@ -31,7 +31,7 @@ catalog:
   exif-reader: 2.0.3
   happy-dom: 21.0.4
   markdownlint: 0.42.2
-  markdownlint-cli2: 0.24.2
+  markdownlint-cli2: 0.25.0
   npm-run-all2: 9.1.0
   prh: 7.0.0
   textlint: 16.1.4
