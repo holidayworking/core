@@ -25,6 +25,7 @@
     ".sops.yaml",
     "apps/hugo/public",
     "apps/hugo/themes/congo",
+    "nix/patches/mesa-descriptor-heap.patch",
     "nix/secrets/secrets.yaml",
     "nix/sources/generated",
     "pnpm-lock.yaml"
@@ -369,6 +370,7 @@
     "repoquery",
     "riak",
     "ricty",
+    "rikka",
     "rodata",
     "rootfs",
     "rsyncing",

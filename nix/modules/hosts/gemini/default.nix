@@ -36,7 +36,7 @@ in
     ];
 
     nixos =
-      { lib, ... }:
+      { lib, pkgs, ... }:
       {
         imports = [
           inputs.aurora.inputs.apple-silicon.nixosModules.default
@@ -49,6 +49,22 @@ in
           desktop = "minimal";
           imageLayout = lib.mkForce null;
         };
+
+        # Borealis lacks VK_EXT_descriptor_heap, which Rikka needs. Patch only the driver
+        # in use: overriding pkgs.mesa would rebuild everything that depends on it. Drop
+        # once Aurora's mesa has the extension.
+        hardware.graphics.package = lib.mkForce (
+          pkgs.mesa.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [ ../../../patches/mesa-descriptor-heap.patch ];
+
+            # Linux 7.4 reports a private /dev/zero mapping as anonymous memory, which this
+            # test does not expect. It fails without the patch too.
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace src/aurora/vulkan/tests/test-hk-host-alias.c \
+                --replace-fail 'open("/dev/zero", O_RDONLY | O_CLOEXEC)' '-1'
+            '';
+          })
+        );
 
         nixpkgs.overlays = [
           inputs.aurora.inputs.apple-silicon.overlays.default
