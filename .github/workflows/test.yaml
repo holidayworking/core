@@ -17,3 +17,5 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}

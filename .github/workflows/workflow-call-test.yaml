@@ -2,6 +2,9 @@ name: test (workflow call)
 
 on:
   workflow_call:
+    secrets:
+      CACHIX_AUTH_TOKEN:
+        required: false
 
 jobs:
   vp-check:
@@ -29,6 +32,10 @@ jobs:
         with:
           persist-credentials: "false"
       - uses: NixOS/nix-installer-action@a327cb1833c3e1477682d112e58a40b219d22b78 # v1.1.1
+      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+        with:
+          name: holidayworking
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - run: nix flake check --all-systems --print-build-logs
     timeout-minutes: 10
 
