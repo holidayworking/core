@@ -17,18 +17,18 @@
   };
   duckstation-darwin = {
     pname = "duckstation-darwin";
-    version = "0.1-13282";
+    version = "0.1-13381";
     src = fetchurl {
-      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-13282/duckstation-mac-release.zip";
-      sha256 = "sha256-oeODjPHe0v1RUdJM7bVLwKVgkKv+Y+kUk2duV8wYjuM=";
+      url = "https://github.com/stenzek/duckstation/releases/download/v0.1-13381/duckstation-mac-release.zip";
+      sha256 = "sha256-ILv8dRJGjV8c/dtskyovD/tSp9FrYKiWQs0PLR3df9Q=";
     };
   };
   duckstation-linux = {
     pname = "duckstation-linux";
-    version = "c9c53b00cd816afabb02efa3c3be60873550bce9";
+    version = "c3d9e030cfa96f68d0798fc6d25c6b2cc4548fed";
     src = fetchurl {
       url = "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-arm64.AppImage";
-      sha256 = "sha256-AYyo0sTuBVb6TqRRXXKx2gnxNl487TYYRYeI6Yxyj1s=";
+      sha256 = "sha256-ghZq/ndOqdXCcwoQIVXAyHMTuXpKwEZH4847vyNfBF8=";
     };
   };
   firple = {
@@ -83,10 +83,10 @@
   };
   kiri = {
     pname = "kiri";
-    version = "0.3.4";
+    version = "0.4.0";
     src = fetchurl {
-      url = "https://github.com/libracoder/kiri/releases/download/v0.3.4/Kiri-0.3.4-arm64.dmg";
-      sha256 = "sha256-WNeL9oEqFRPXiYnT6ewYFbzySP27vSD+183E0q5L4ZM=";
+      url = "https://github.com/libracoder/kiri/releases/download/v0.4.0/Kiri-0.4.0-arm64.dmg";
+      sha256 = "sha256-A915XzP0CBtKeRF+M1Rt3GHncIJNMuQk3KAjALhW5no=";
     };
   };
   multiviewer = {
