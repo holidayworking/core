@@ -360,25 +360,6 @@
         "type": "github"
       }
     },
-    "luciole": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_3"
-      },
-      "locked": {
-        "lastModified": 1798840262,
-        "narHash": "sha256-8uafx+3z8ZalSSHsjucb1R8JkNM9wELEeNYpY9LTR+w=",
-        "owner": "noctalia-dev",
-        "repo": "luciole",
-        "rev": "4c7e2ca090039f4bcfbab6a5a444e147ac7e163a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "ref": "cachix",
-        "repo": "luciole",
-        "type": "github"
-      }
-    },
     "mcp-servers-nix": {
       "inputs": {
         "nixpkgs": [
@@ -491,19 +472,6 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-      }
-    },
-    "nixpkgs_4": {
-      "locked": {
         "lastModified": 1798699736,
         "narHash": "sha256-xQAWkXG5n1Reh5VymMyQsbUHhemRqeKTVYo7jw7jr1o=",
         "owner": "NixOS",
@@ -516,19 +484,6 @@
         "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
-      }
-    },
-    "nixpkgs_5": {
-      "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
     "nixvim": {
@@ -609,16 +564,14 @@
         "import-tree": "import-tree",
         "kiri": "kiri",
         "llm-agents-nix": "llm-agents-nix",
-        "luciole": "luciole",
         "mcp-servers-nix": "mcp-servers-nix",
         "nix-vite-plus": "nix-vite-plus",
         "nixos-unstable": "nixos-unstable",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_3",
         "nixvim": "nixvim",
         "obsidian-skills": "obsidian-skills",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix_2",
-        "umbriel": "umbriel",
         "vercel-labs-skills": "vercel-labs-skills",
         "xremap-flake": "xremap-flake"
       }
@@ -731,26 +684,6 @@
         "type": "github"
       }
     },
-    "umbriel": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_5",
-        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
-      },
-      "locked": {
-        "lastModified": 1798840667,
-        "narHash": "sha256-S4yzAM8cq0ujMRcgaa5FKqikzUlMVrl1zSxyPr+/GJ0=",
-        "owner": "noctalia-dev",
-        "repo": "umbriel",
-        "rev": "cae3d86834c1d8e9be6a86a54b6d123c75013375",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "ref": "cachix",
-        "repo": "umbriel",
-        "type": "github"
-      }
-    },
     "vercel-labs-skills": {
       "flake": false,
       "locked": {
@@ -764,27 +697,6 @@
       "original": {
         "owner": "vercel-labs",
         "repo": "agent-skills",
-        "type": "github"
-      }
-    },
-    "xdg-desktop-portal-umbriel": {
-      "inputs": {
-        "nixpkgs": [
-          "umbriel",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798840262,
-        "narHash": "sha256-POUo/l22uUYM36kCeq3dZKFmn1flifnzOJXFbvKRM0o=",
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
-        "rev": "5b7b7b25412405e69c6c29b83d18a128745c8cc7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
         "type": "github"
       }
     },

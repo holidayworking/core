@@ -34,7 +34,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents-nix.url = "github:numtide/llm-agents.nix";
-    luciole.url = "github:noctalia-dev/luciole/cachix";
     mcp-servers-nix = {
       url = "github:natsukium/mcp-servers-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -64,7 +63,6 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
     vercel-labs-skills = {
       url = "github:vercel-labs/agent-skills";
       flake = false;

@@ -54,47 +54,49 @@ page and run the app. Choose Aurora NixOS with the minimal profile; the `gemini`
 configuration provides the desktop. Follow the app's instructions to finish the
 setup in Recovery.
 
-##### Step 2: Create the user and enable SSH
+##### Step 2: Create the user
 
 On first boot, create the `hidekazu` user and set the host name to `gemini` in
 the setup wizard. Wi-Fi uses the networks saved in macOS.
 
-Aurora neither starts OpenSSH nor opens port 22, so do both until the next
-reboot.
-
-```shell
-sudo systemctl start sshd
-sudo nixos-firewall-tool open tcp 22
-```
-
 ##### Step 3: Copy the SOPS age key
 
-`sops-nix` needs it to switch to the `gemini` configuration. Look up the IP
-address on the MacBook Air.
+`sops-nix` needs it to switch to the `gemini` configuration. Copy it from the
+macOS installation on the same MacBook Air, where it must already be in
+`~/.config/sops/age/keys.txt` (see [macOS Setup](#macos-setup)).
+
+Find the partition and the UUID of the `Macintosh HD - Data` volume.
 
 ```shell
-ip -4 -brief address show wld0
+sudo apfuse scan /dev/nvme0n1
 ```
 
-Copy the key from a macOS host set up as above.
+Mount the volume read-only, entering the macOS login password at the prompt. If
+it fails with `Resource temporarily unavailable`, the Secure Enclave is still
+starting; wait a moment and retry.
 
 ```shell
-GEMINI=<IP_ADDRESS>
-ssh "$GEMINI" "mkdir -p ~/.config/sops/age"
-scp ~/.config/sops/age/keys.txt "$GEMINI:~/.config/sops/age/keys.txt"
-ssh "$GEMINI" "chmod 600 ~/.config/sops/age/keys.txt"
+sudo mkdir -p /mnt/macos
+systemd-ask-password -n "macOS password:" |
+  sudo mount -t apfs -o ro,volume_uuid=<UUID>,passphrase_fd=0 \
+    /dev/nvme0n1p<N> /mnt/macos
+```
+
+Copy the key and unmount the volume.
+
+```shell
+mkdir -p ~/.config/sops/age
+sudo install -m 600 -o "$(id -u)" -g "$(id -g)" \
+  /mnt/macos/Users/hidekazu/.config/sops/age/keys.txt \
+  ~/.config/sops/age/keys.txt
+sudo umount /mnt/macos
 ```
 
 ##### Step 4: Switch to the `gemini` configuration
 
-```shell
-ssh "$GEMINI"
-```
-
-On the MacBook Air, first relabel the EFI system partition. The installer
-labels it `EFI - AUROR`, but the `gemini` configuration mounts `/boot/efi` by
-the `AURORA_EFI` label. Check that `AURORA_EFI` appears alongside
-`AURORA_BOOT` and `AURORA_ROOT`:
+First relabel the EFI system partition. The installer labels it `EFI - AUROR`,
+but the `gemini` configuration mounts `/boot/efi` by the `AURORA_EFI` label.
+Check that `AURORA_EFI` appears alongside `AURORA_BOOT` and `AURORA_ROOT`:
 
 ```shell
 sudo fatlabel "$(findmnt -no SOURCE /boot/efi)" AURORA_EFI
@@ -118,8 +120,8 @@ sudo reboot
 ##### Step 5: Enroll a fingerprint for Touch ID
 
 Fingerprints enrolled in macOS are not shared. Run this in the desktop session
-and enter the password in Noctalia's prompt. Rest the finger on the power
-button without pressing it, since a press suspends the Mac.
+and enter the password at the prompt. Rest the finger on the power button
+without pressing it, since a press suspends the Mac.
 
 ```shell
 fprintd-enroll

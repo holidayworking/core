@@ -97,13 +97,10 @@
         yt-dlp.enable = true;
       };
 
-      xdg.autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      xdg.userDirs = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         enable = true;
-
-        entries = [
-          "${pkgs.maestral-gui}/share/applications/maestral.desktop"
-          "${pkgs.slacky}/share/applications/slacky.desktop"
-        ];
+        createDirectories = true;
+        setSessionVariables = false;
       };
     };
   };

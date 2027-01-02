@@ -84,7 +84,7 @@
 
           serviceMode = "user";
           userName = user.userName;
-          withWlroots = true;
+          withGnome = true;
         };
       };
     };
