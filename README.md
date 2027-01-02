@@ -59,6 +59,29 @@ setup in Recovery.
 On first boot, create the `hidekazu` user and set the host name to `gemini` in
 the setup wizard. Wi-Fi uses the networks saved in macOS.
 
+Check the Wi-Fi connection. `wld0` should be `connected`:
+
+```shell
+nmcli device
+ping -c 3 github.com
+```
+
+If it is `disconnected`, connect by hand, entering the Wi-Fi password at the
+prompt. If a WPA3-only network fails with `The Wi-Fi network could not be found`,
+use a WPA2 one.
+
+```shell
+nmcli device wifi list
+sudo nmcli --ask device wifi connect "<SSID>"
+```
+
+To disconnect, run the following. Wi-Fi stays off until you reconnect with
+`sudo nmcli device connect wld0` or reboot.
+
+```shell
+sudo nmcli device disconnect wld0
+```
+
 ##### Step 3: Copy the SOPS age key
 
 `sops-nix` needs it to switch to the `gemini` configuration. Copy it from the
