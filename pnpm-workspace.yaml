@@ -16,7 +16,7 @@ catalog:
   "@types/aws-lambda": 8.10.166
   "@types/ejs": 3.1.5
   "@types/node": 26.6.12
-  aws-cdk: 2.1152.0
+  aws-cdk: 2.1153.0
   aws-cdk-github-oidc: 5.2.2
   aws-cdk-lib: 2.280.0
   aws-sdk-client-mock: 4.1.0
