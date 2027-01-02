@@ -129,26 +129,6 @@
         "type": "github"
       }
     },
-    "crit": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798815178,
-        "narHash": "sha256-Ry5zxc2xddxjXi8IE8lxqPm/HTn7cDI0/vgDk/fNU6Q=",
-        "owner": "tomasz-tomczyk",
-        "repo": "crit",
-        "rev": "2f36a6ef150e961e1ecdd6792ee2b2f0b6dba079",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tomasz-tomczyk",
-        "repo": "crit",
-        "type": "github"
-      }
-    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -621,7 +601,6 @@
         "agent-skills": "agent-skills",
         "amis": "amis",
         "aurora": "aurora",
-        "crit": "crit",
         "darwin": "darwin",
         "den": "den",
         "flake-file": "flake-file",
